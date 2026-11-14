@@ -77,6 +77,11 @@ MODEL: str = os.environ.get("MODEL_ID", "claude-3-5-sonnet-20240620")
 # Define the default system instructions for the AI agent
 DEFAULT_SYSTEM: str = f"You are a coding agent at {os.getcwd()}. Use tools to solve tasks. Act, don't explain."
 
+# The isolated sandbox where the agent reads/writes code and persists state.
+# Lives next to layer/ so it stays out of the agent's own source tree.
+OUTPUT_DIR: Path = Path(__file__).parent.parent / "output"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
 # === In-Memory File Snapshot Store ===
 
 # Global registry to store file contents before modification to allow 'undo' operations
