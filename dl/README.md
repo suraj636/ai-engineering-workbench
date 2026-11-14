@@ -1,4 +1,4 @@
-# DL Pipelines
+# DL
 
 Deep-learning and LLM training workflows: pretraining, fine-tuning, and future inference optimization.
 

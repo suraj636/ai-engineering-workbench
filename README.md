@@ -1,10 +1,10 @@
 # AI Engineering Workbench
 
-A categorized, hands-on workspace for AI engineering. Code is organized into three top-level tracks: agents, ML pipelines, and deep-learning pipelines. Each track is divided into functional subcategories, and every project keeps its own README and runnable structure.
+A categorized, hands-on workspace for AI engineering. Code is organized into three top-level tracks: agents, ML, and DL. Each track is divided into functional subcategories, and every project keeps its own README and runnable structure.
 
 The original GitHub repositories remain the upstream source of truth and are linked below. This repository contains working snapshots of the selected projects plus the navigation layer.
 
-**Last synced:** 2026-10-20 | **Public repositories:** 18 | **Projects imported:** 12 (11 implemented + 1 scaffold) | **Linked only:** 4 | **Meta:** 2
+**Last synced:** 2026-11-14 | **Public repositories:** 18 | **Projects imported:** 14 (13 implemented + 1 scaffold) | **Linked only:** 4 | **Meta:** 2
 
 ## Structure
 
@@ -19,20 +19,23 @@ ai-engineering-workbench/
 │   ├── coding/code-assistant-agent/
 │   ├── data/dbpilot-platform/
 │   ├── media/infographic-media-generator/
+│   ├── on-device-memory/ai-assistant/
+│   ├── voice-agent/telephony-agent/
 │   └── rag/
 │       ├── transaction-categorization-agent/
 │       └── rag-hybrid-search/
 │
-├── ml-pipelines/
+├── ml/
 │   ├── README.md
-│   ├── financial/financial-ai-pipelines/
+│   ├── supervised/              # classification + regression
+│   ├── unsupervised/            # clustering
 │   ├── nlp/
 │   │   ├── comment-polarity-analyzer/
 │   │   ├── sentiment-analysis-social-media/
 │   │   └── textual-analysis-articles/
 │   └── recommenders/recommendation-systems/
 │
-└── dl-pipelines/
+└── dl/
     ├── README.md
     ├── pretraining/jax-pretraining-workflow/
     ├── fine-tuning/gemma-3-finetuning/
@@ -48,29 +51,32 @@ Agentic systems and applied LLM applications: planning loops, tool use, retrieva
 | [agents/coding/code-assistant-agent](agents/coding/code-assistant-agent) | [GitHub](https://github.com/suraj636/code-assistant-agent) | From-scratch coding agent built in 23 progressive layers: tool loop, skills, memory compaction, subagents, background jobs, permissions, MCP, sessions, and git-worktree isolation. | Implemented |
 | [agents/data/dbpilot-platform](agents/data/dbpilot-platform) | [GitHub](https://github.com/suraj636/dbpilot-platform) | Natural-language-to-SQL analytics platform over DuckDB with LangChain, a FastAPI/vanilla-JS UI, and a synthetic-data + LLM-as-a-judge evaluation harness. | Implemented |
 | [agents/media/infographic-media-generator](agents/media/infographic-media-generator) | [GitHub](https://github.com/suraj636/infographic-media-generator) | Google ADK/Gemini agent that turns a blog URL into an infographic, evaluates the result, and regenerates with feedback. | Implemented |
+| [agents/on-device-memory/ai-assistant](agents/on-device-memory/ai-assistant) | [GitHub](https://github.com/https-deeplearning-ai/sc-on-device-ai-memory) | Fully local vision assistant that teaches, recognises, and recalls objects from a camera using CLIP and Nomic embeddings stored in a Qdrant Edge shard — no cloud API and no LLM. | Implemented |
+| [agents/voice-agent/telephony-agent](agents/voice-agent/telephony-agent) | Local project | Real-time telephony voice agent: FastAPI + Plivo + AssemblyAI streaming STT + Sarvam LLM + switchable Sarvam/Inworld/Speechify TTS, with barge-in, playout tracking, and per-call cost metrics. | Implemented |
 | [agents/rag/transaction-categorization-agent](agents/rag/transaction-categorization-agent) | [GitHub](https://github.com/suraj636/transaction-categorization-agent) | Django REST service that categorizes transactions using similarity-retrieved few-shot examples, provider-agnostic LLM clients, JSON validation, and confidence calibration. | Implemented |
 | [agents/rag/rag-hybrid-search](agents/rag/rag-hybrid-search) | [GitHub](https://github.com/suraj636/rag-hybrid-search) | Placeholder for hybrid retrieval experiments; currently README only. | Scaffold |
 
-## ML Pipelines
+## ML
 
 Classical machine-learning and NLP pipelines: data preparation, model training, evaluation, serialization, and inference.
 
 | Local project | Source | Purpose | Status |
 |---|---|---|---|
-| [ml-pipelines/financial/financial-ai-pipelines](ml-pipelines/financial/financial-ai-pipelines) | [GitHub](https://github.com/suraj636/Financial--AI-Pipelines) | Three scikit-learn pipelines for credit-risk classification, credit-score regression, and customer segmentation, with preprocessing, baselines, metrics, joblib artifacts, and inference scripts. | Implemented |
-| [ml-pipelines/nlp/comment-polarity-analyzer](ml-pipelines/nlp/comment-polarity-analyzer) | [GitHub](https://github.com/suraj636/CommentPolarityAnalyzer) | TensorFlow/Keras BiLSTM multi-label toxic-comment classifier trained on Jigsaw data, with a Gradio demo. | Implemented |
-| [ml-pipelines/nlp/sentiment-analysis-social-media](ml-pipelines/nlp/sentiment-analysis-social-media) | [GitHub](https://github.com/suraj636/SentimentAnalysisOnSocialMediaPosts) | Depression-text classification using NLTK preprocessing, TF-IDF features, and Naive Bayes/Random Forest models. | Implemented |
-| [ml-pipelines/nlp/textual-analysis-articles](ml-pipelines/nlp/textual-analysis-articles) | [GitHub](https://github.com/suraj636/TextualAnalysisOnArticles) | Web-scraping and NLP text analytics pipeline computing sentiment polarity, readability (Fog Index), word statistics, and pronoun counts into a structured CSV. | Implemented |
-| [ml-pipelines/recommenders/recommendation-systems](ml-pipelines/recommenders/recommendation-systems) | [GitHub](https://github.com/suraj636/Recommendation_Systems) | Two recommender notebooks: movie content similarity with CountVectorizer and cosine similarity, plus a book popularity/collaborative-filtering recommender. | Implemented |
+| [ml/supervised](ml/supervised) | [GitHub](https://github.com/suraj636/Financial--AI-Pipelines) | Two scikit-learn supervised pipelines for credit-risk classification and credit-score regression, with preprocessing, baselines, metrics, joblib artifacts, and inference scripts. | Implemented |
+| [ml/unsupervised](ml/unsupervised) | [GitHub](https://github.com/suraj636/Financial--AI-Pipelines) | K-Means customer-segmentation pipeline with preprocessing, silhouette / Calinski-Harabasz / Davies-Bouldin metrics, a joblib artifact, and an inference script. | Implemented |
+| [ml/nlp/comment-polarity-analyzer](ml/nlp/comment-polarity-analyzer) | [GitHub](https://github.com/suraj636/CommentPolarityAnalyzer) | TensorFlow/Keras BiLSTM multi-label toxic-comment classifier trained on Jigsaw data, with a Gradio demo. | Implemented |
+| [ml/nlp/sentiment-analysis-social-media](ml/nlp/sentiment-analysis-social-media) | [GitHub](https://github.com/suraj636/SentimentAnalysisOnSocialMediaPosts) | Depression-text classification using NLTK preprocessing, TF-IDF features, and Naive Bayes/Random Forest models. | Implemented |
+| [ml/nlp/textual-analysis-articles](ml/nlp/textual-analysis-articles) | [GitHub](https://github.com/suraj636/TextualAnalysisOnArticles) | Web-scraping and NLP text analytics pipeline computing sentiment polarity, readability (Fog Index), word statistics, and pronoun counts into a structured CSV. | Implemented |
+| [ml/recommenders/recommendation-systems](ml/recommenders/recommendation-systems) | [GitHub](https://github.com/suraj636/Recommendation_Systems) | Two recommender notebooks: movie content similarity with CountVectorizer and cosine similarity, plus a book popularity/collaborative-filtering recommender. | Implemented |
 
-## DL Pipelines
+## DL
 
 Deep-learning and LLM training workflows: pretraining, fine-tuning, and future inference optimization.
 
 | Local project | Source | Purpose | Status |
 |---|---|---|---|
-| [dl-pipelines/pretraining/jax-pretraining-workflow](dl-pipelines/pretraining/jax-pretraining-workflow) | [GitHub](https://github.com/suraj636/jax-pretraining-workflow) | JAX/Flax NNX MiniGPT (~3.5M parameters) pretrained from scratch on TinyStories with custom BPE, checkpoints, loss curves, and Gradio inference. | Implemented |
-| [dl-pipelines/fine-tuning/gemma-3-finetuning](dl-pipelines/fine-tuning/gemma-3-finetuning) | [GitHub](https://github.com/suraj636/gemma-3-finetuning) | Parameter-efficient Gemma 3 fine-tuning with Unsloth, 4-bit loading, and LoRA on the FineTome-100k conversational dataset. | Implemented |
+| [dl/pretraining/jax-pretraining-workflow](dl/pretraining/jax-pretraining-workflow) | [GitHub](https://github.com/suraj636/jax-pretraining-workflow) | JAX/Flax NNX MiniGPT (~3.5M parameters) pretrained from scratch on TinyStories with custom BPE, checkpoints, loss curves, and Gradio inference. | Implemented |
+| [dl/fine-tuning/gemma-3-finetuning](dl/fine-tuning/gemma-3-finetuning) | [GitHub](https://github.com/suraj636/gemma-3-finetuning) | Parameter-efficient Gemma 3 fine-tuning with Unsloth, 4-bit loading, and LoRA on the FineTome-100k conversational dataset. | Implemented |
 
 ## Linked but not imported
 
@@ -92,7 +98,7 @@ These repositories remain on GitHub and are linked from this workbench, but they
 
 ## Roadmap
 
-- **Inference Optimization & Serving** - `dl-pipelines/inference/` is reserved for quantization, KV-cache optimization, batching, speculative decoding, latency/throughput benchmarks, and serving infrastructure.
+- **Inference Optimization & Serving** - `dl/inference/` is reserved for quantization, KV-cache optimization, batching, speculative decoding, latency/throughput benchmarks, and serving infrastructure.
 - **Evaluation & Observability** - a standalone evaluation harness, tracing, regression testing, and quality dashboards. `dbpilot-platform` contains an evaluation harness, but there is no dedicated evaluation repository yet.
 - **Production LLM Infrastructure** - deployment patterns, guardrails, cost controls, rate limiting, and monitoring.
 - **RAG track** - `agents/rag/` is a subcategory for now. Promote it to a top-level `rag/` track when it contains multiple implemented retrieval systems.
@@ -108,7 +114,7 @@ These repositories remain on GitHub and are linked from this workbench, but they
 
 ## Import notes
 
-- The 12 imported projects are static snapshots taken from their default branches on 2026-10-20.
+- The 14 imported projects are static snapshots taken from their default branches — 12 on 2026-10-20, plus `on-device-memory/ai-assistant` and `voice-agent/telephony-agent` on 2026-11-14.
 - `.git` metadata was removed from the snapshots; generated Python `__pycache__` and `.pyc` files were excluded.
 - The original GitHub repositories were not moved, renamed, deleted, or modified.
 - Forks and linked-only repositories are labeled and credited to their upstream projects.
