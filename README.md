@@ -2,15 +2,23 @@
 
 # AI Engineering Workbench
 
-**14 runnable AI projects — autonomous agents, classical ML pipelines, and deep-learning training runs. Every project is complete, measured, and runnable in place.**
+**A hands-on collection of AI projects spanning agents, machine learning, and deep-learning workflows.**
 
 </div>
 
 <div align="center">
 
-| Projects | Tracks | Lines of code | Model providers | Serving stacks |
-|:--------:|:------:|:-------------:|:--------------:|:---------------|
-| **14** | **3** | **32,400+** | **9** | **7** |
+**10+ projects** · Agents · ML · Deep Learning
+
+</div>
+
+## 🧰 Tech stack
+
+<div align="center">
+
+<img src="assets/tech-stack.svg" alt="Static technology icons grouped by category: languages and notebooks; agent frameworks and protocols; backend, APIs and services; model providers; ASR and TTS voice services; machine learning, data and inference tools." width="100%" />
+
+<sub>Grouped by **languages & notebooks**, **agentic frameworks & protocols**, **backend & services**, **model providers**, **voice services (ASR/TTS)**, and **ML & data**.</sub>
 
 </div>
 
@@ -257,62 +265,3 @@ dl/
 ```
 
 ---
-
-## ▶ Running each project
-
-| Project | Install | Run |
-|---|---|---|
-| `agents/coding/code-assistant-agent` | `pip install -r requirements.txt` | `cd code-assistant-agent/layer && PYTHONPATH=. python "4. getting_ready_for_real_users/17_session_management.py"` |
-| `agents/data/dbpilot-platform` | `pip install -r requirements.txt` | `uvicorn main:app --reload` |
-| `agents/media/infographic-media-generator` | `pip install -r requirements.txt` | `uvicorn main:app --reload` |
-| `agents/on-device-memory/ai-assistant` | `uv sync --extra detect` | `uv run python app.py` |
-| `agents/rag/transaction-categorization-agent` | `pip install -r requirements.txt` | `python manage.py runserver` |
-| `agents/voice-agent/telephony-agent` | `pip install -r requirements.txt` | `uvicorn main:app --host 0.0.0.0 --port 8000` |
-| `ml/supervised` | `pip install -r requirements.txt` | `python classification/train.py` |
-| `ml/unsupervised` | `pip install -r requirements.txt` | `python clustering/train.py` |
-| `ml/nlp/comment-polarity-analyzer` | `pip install tensorflow pandas matplotlib scikit-learn gradio` | open `Comment_polarity_checker.ipynb` |
-| `ml/nlp/sentiment-analysis-social-media` | `pip install nltk pandas scikit-learn seaborn wordcloud` | open `SentimentAnalysis.ipynb` |
-| `ml/nlp/textual-analysis-articles` | `pip install requests beautifulsoup4 pandas nltk numpy` | unzip `Textual Analysis.zip`, then open `SentimentAnalysis.ipynb` |
-| `ml/recommenders/recommendation-systems` | `pip install pandas scikit-learn matplotlib` | open either notebook |
-| `dl/pretraining/jax-pretraining-workflow` | `pip install -r requirements.txt` | `python -m src.train` |
-| `dl/fine-tuning/gemma-3-finetuning` | `pip install -r requirements.txt` | `python finetune_gemma3.py` |
-
-Each project keeps its own `.env` — copy the `.env.example` next to it and fill in the keys. Two projects run with **no API key at all**: `transaction-categorization-agent` falls back to a deterministic mock provider, and `ai-assistant` never leaves the machine.
-
----
-
-## 💡 Why this workbench exists
-
-This is a **working notebook, not a list of links**. Every project here was built to answer a concrete engineering question, and the answer is visible in the code and in the measured output — not in a description of someone else's work.
-
-**The through-line is evaluation.** A lot of AI code demos well and measures nothing. Here, each project carries its own proof:
-
-- `dbpilot-platform` generates 500 questions across 5 synthetic domains and 5 difficulty tiers, then scores every answer with both a deterministic check and a 4-dimension LLM judge.
-- `transaction-categorization-agent` ships 6 test modules that run with no network and no key, plus a 13-sample held-out benchmark scored at **13/13, average confidence 0.96**.
-- `supervised` and `unsupervised` persist baselines *and* production models side by side, so the jump from Logistic Regression to Gradient Boosting is a number, not a claim.
-- `jax-pretraining-workflow` charts train and validation loss separately — and the curve shows the overfit honestly.
-- `gemma-3-finetuning` is the counter-example kept on purpose: it ships **no** eval, because that is the gap worth noticing.
-
-**The second through-line is that the hard parts are in the repo.** Barge-in handling, cross-chunk audio resampling, provider failover, confidence calibration, permission enforcement, MCP transport, git-worktree isolation — these are the parts that decide whether an agent works in production, and they are all here in readable form rather than hidden behind a framework.
-
-**The third is deliberate strangeness.** Every project works standalone with no shared abstraction, because learning something means running it, breaking it, and reading the whole thing. The workbench gives that: clone one folder, install one file, run it.
-
-**What it is not.** Not a framework, not a library, and not a product. There is no `pip install ai-engineering-workbench`, no plugin API, and no orchestration layer across the tracks. It is 14 self-contained systems that share a directory and a standard of proof.
-
----
-
-## 🗺 Roadmap
-
-- **Inference optimisation** — `dl/` gains an `inference/` subcategory for quantization, KV-cache optimisation, continuous batching, speculative decoding, and latency/throughput benchmarks.
-- **Evaluation & observability** — promote `dbpilot-platform`'s harness into a standalone evaluation repository that any project in the workbench can plug into.
-- **Production LLM infrastructure** — deployment patterns, guardrails, cost controls, rate limiting, and monitoring, shared across the agent track.
-- **Hybrid retrieval** — implement `rag-hybrid-search` as dense + sparse score fusion, then point `transaction-categorization-agent`'s retrieval at it.
-- **RAG as a top-level track** — promote `agents/rag/` once it holds more than one implemented retrieval system.
-
----
-
-## 📄 Credits & licence
-
-Each project originates from an upstream repository authored here and linked from its own folder README; several were adopted from external projects and are credited in place. The original repositories remain the source of truth for their history.
-
-This workbench is published for learning and reuse.
