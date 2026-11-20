@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sitewright — agentic crawler &amp; knowledgebase</title>
+  <meta name="description" content="Crawl a website and synthesize its pages into one source-attributed Markdown knowledgebase.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tailwind.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="sticky top-0 z-50 border-b border-ink/20 bg-paper/95 backdrop-blur">
+    <div class="shell flex min-h-[4.25rem] items-center justify-between gap-3">
+      <a href="index.html" class="group flex items-center gap-3">
+        <span class="flex h-9 w-9 items-center justify-center border border-ink bg-ink font-mono text-sm font-bold text-acid transition-colors group-hover:bg-acid group-hover:text-ink">S</span>
+        <span class="leading-none">
+          <span class="block font-mono text-[13px] font-semibold tracking-[0.22em]">SITEWRIGHT</span>
+          <span class="mt-1 block font-mono text-[8px] uppercase tracking-[0.18em] text-ink/45">Knowledgebase engine</span>
+        </span>
+      </a>
+      <nav class="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
+        <a data-nav="dashboard" class="nav-link" href="index.html">Dashboard</a>
+        <a data-nav="new-crawl" class="nav-link" href="new-crawl.html">New crawl</a>
+        <a data-nav="history" class="nav-link" href="history.html">History</a>
+        <a data-nav="settings" class="nav-link" href="settings.html">Settings</a>
+      </nav>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="readiness-pill" data-readiness-pill title="Checking readiness">
+          <span class="status-dot" data-readiness-dot></span>
+          <span data-readiness-text>Checking</span>
+        </div>
+        <a class="btn-primary btn-sm hidden sm:inline-flex" href="new-crawl.html">Start a crawl</a>
+      </div>
+    </div>
+    <div class="border-t border-ink/10 lg:hidden">
+      <nav class="shell no-scrollbar flex gap-1 overflow-x-auto py-2" aria-label="Mobile">
+        <a data-nav="dashboard" class="nav-link" href="index.html">Dashboard</a>
+        <a data-nav="new-crawl" class="nav-link" href="new-crawl.html">New crawl</a>
+        <a data-nav="history" class="nav-link" href="history.html">History</a>
+        <a data-nav="settings" class="nav-link" href="settings.html">Settings</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="shell grid gap-10 pb-10 pt-14 lg:grid-cols-12 lg:gap-8 lg:pt-20">
+      <div class="lg:col-span-8">
+        <p class="eyebrow flex items-center gap-2"><span class="h-px w-8 bg-ink"></span> Crawl / extract / synthesize</p>
+        <h1 class="display-hero mt-6 max-w-4xl text-pretty">
+          Turn a website into a
+          <span class="box-decoration-clone bg-acid px-1.5">knowledgebase</span>
+          worth trusting.
+        </h1>
+        <p class="mt-8 max-w-2xl text-base leading-relaxed text-ink/65 sm:text-lg">
+          One homepage URL goes in. Deterministic crawling maps the site, and NLP-based
+          filtering assembles the document — no model calls, no waiting on generation.
+        </p>
+        <div class="mt-9 flex flex-wrap items-center gap-3">
+          <a class="btn-primary" href="new-crawl.html">
+            Start a crawl
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg>
+          </a>
+          <a class="btn-ghost" href="history.html">Browse past jobs</a>
+        </div>
+        <ul class="mt-10 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[9px] uppercase tracking-widest2 text-ink/45">
+          <li>robots.txt respected</li>
+          <li>one .md per job</li>
+          <li>bounded crawl scope</li>
+          <li>no forced sections</li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-4">
+        <div class="card-dark relative overflow-hidden">
+          <div class="flex items-center justify-between border-b border-paper/20 px-4 py-3">
+            <span class="font-mono text-[9px] uppercase tracking-widest2 text-paper/50">Runtime / readiness</span>
+            <span class="flex gap-1.5" aria-hidden="true"><span class="h-1.5 w-1.5 bg-paper/25"></span><span class="h-1.5 w-1.5 bg-paper/25"></span><span class="h-1.5 w-1.5 bg-acid"></span></span>
+          </div>
+          <div class="p-5">
+            <div class="flex items-end justify-between gap-4">
+              <div>
+                <p class="font-mono text-[9px] uppercase tracking-widest2 text-paper/45">System</p>
+                <p id="hero-readiness" class="mt-1 font-display text-3xl leading-none">Checking…</p>
+              </div>
+              <span id="hero-readiness-badge" class="badge border-paper/30 bg-paper/10 text-paper">boot</span>
+            </div>
+            <ul id="readiness-list" class="mt-6 space-y-2.5 border-t border-paper/15 pt-4">
+              <li class="flex items-center justify-between gap-3 font-mono text-[10px] text-paper/50"><span>Connecting to API</span><span class="h-1.5 w-1.5 animate-pulse-soft bg-paper/40"></span></li>
+            </ul>
+            <div class="mt-5 border-t border-paper/15 pt-4 font-mono text-[9px] uppercase tracking-wider text-paper/45">
+              <span class="block text-[8px] text-paper/30">Synthesis engine</span>
+              <span class="mt-1 block text-paper/80">Deterministic NLP · no model calls</span>
+            </div>
+          </div>
+          <div class="border-t border-paper/15 bg-paper/[0.03] px-5 py-3">
+            <code class="font-mono text-[10px] text-acid">POST /api/crawl/start</code>
+          </div>
+        </div>
+        <p class="mt-3 text-right font-mono text-[8px] uppercase tracking-widest2 text-ink/35">Startup is warmed once / not per request</p>
+      </div>
+    </section>
+
+    <section class="shell py-8">
+      <div class="grid grid-cols-2 gap-px border border-ink bg-ink lg:grid-cols-4">
+        <div class="metric">
+          <p class="eyebrow">Total jobs</p>
+          <p class="metric-value mt-4" data-metric="total">—</p>
+          <p class="mt-2 text-[11px] text-ink/45">all crawls in this workspace</p>
+        </div>
+        <div class="metric">
+          <p class="eyebrow">Completed</p>
+          <p class="metric-value mt-4" data-metric="completed">—</p>
+          <p class="mt-2 text-[11px] text-ink/45">knowledgebases saved</p>
+        </div>
+        <div class="metric">
+          <p class="eyebrow">Failed</p>
+          <p class="metric-value mt-4" data-metric="failed">—</p>
+          <p class="mt-2 text-[11px] text-ink/45">crawls that did not complete</p>
+        </div>
+        <div class="metric">
+          <p class="eyebrow">Pages crawled</p>
+          <p class="metric-value mt-4" data-metric="pages">—</p>
+          <p class="mt-2 text-[11px] text-ink/45">across recent jobs</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell grid gap-8 py-8 lg:grid-cols-12">
+      <div class="lg:col-span-8">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">Recent work</p>
+              <h2 class="display-section mt-1">Recent crawls</h2>
+            </div>
+            <a class="btn-ghost btn-sm" href="history.html">View all</a>
+          </div>
+          <div id="recent-jobs" class="min-h-[16rem]">
+            <div class="space-y-3 p-5" aria-hidden="true">
+              <div class="skeleton h-12 w-full"></div>
+              <div class="skeleton h-12 w-full"></div>
+              <div class="skeleton h-12 w-full"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4">
+        <div class="card h-full">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">Pipeline</p>
+              <h2 class="display-section mt-1">How it works</h2>
+            </div>
+          </div>
+          <ol class="divide-y divide-ink/15">
+            <li class="flex gap-4 p-5">
+              <span class="font-mono text-[10px] text-ink/35">01</span>
+              <div><h3 class="font-mono text-[10px] font-semibold uppercase tracking-widest2">Map the site</h3><p class="mt-1.5 text-[12px] leading-relaxed text-ink/55">BFS through internal links and sitemaps. Canonical URLs, tracking parameters, redirects, and robots rules are resolved in Python.</p></div>
+            </li>
+            <li class="flex gap-4 p-5">
+              <span class="font-mono text-[10px] text-ink/35">02</span>
+              <div><h3 class="font-mono text-[10px] font-semibold uppercase tracking-widest2">Synthesize once</h3><p class="mt-1.5 text-[12px] leading-relaxed text-ink/55">Deterministic NLP cleans every page, drops duplicate sentences across the site, and assembles one attributed Markdown document — in seconds, with no model.</p></div>
+            </li>
+            <li class="flex gap-4 p-5">
+              <span class="font-mono text-[10px] text-ink/35">03</span>
+              <div><h3 class="font-mono text-[10px] font-semibold uppercase tracking-widest2">Clean the content</h3><p class="mt-1.5 text-[12px] leading-relaxed text-ink/55">Boilerplate, cookies, calls to action, and cross-page duplicates are removed in one deterministic pass.</p></div>
+            </li>
+            <li class="flex items-center justify-between gap-4 bg-acid/25 p-5">
+              <div><h3 class="font-mono text-[10px] font-semibold uppercase tracking-widest2">One artifact</h3><p class="mt-1.5 text-[12px] text-ink/60">data/knowledgebases/*.md</p></div>
+              <span class="font-mono text-lg" aria-hidden="true">↳</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell py-10">
+      <div class="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+        <div>
+          <p class="eyebrow">Execution graph</p>
+          <h2 class="display-section mt-1">Boring where it matters.</h2>
+        </div>
+        <p class="max-w-md text-sm leading-relaxed text-ink/55">Deterministic NLP cleans and assembles extracted pages. URL identity, crawl limits, retries, and routing stay deterministic too — no model anywhere in the pipeline.</p>
+      </div>
+      <div class="no-scrollbar flex items-stretch gap-0 overflow-x-auto border border-ink bg-paper">
+        <div class="workflow-node border-0 border-r border-ink/20"><span class="text-ink/35">01</span> Fetch homepage</div>
+        <div class="workflow-node border-0 border-r border-ink/20"><span class="text-ink/35">02</span> Discover URLs</div>
+        <div class="workflow-node border-0 border-r border-ink/20"><span class="text-ink/35">03</span> Crawl pages</div>
+        <div class="workflow-node border-0 border-r border-ink/20"><span class="text-ink/35">04</span> Measure tokens</div>
+        <div class="workflow-node border-0 border-r border-ink/20"><span class="text-ink/35">05</span> Synthesize NLP</div>
+        <div class="workflow-node border-0 border-r border-ink/20"><span class="text-ink/35">06</span> Attribute sources</div>
+        <div class="workflow-node border-0 bg-acid/40"><span class="text-ink/50">07</span> Save .md</div>
+      </div>
+    </section>
+
+    <section class="shell grid gap-px border border-ink bg-ink py-0 md:grid-cols-3">
+      <article class="bg-paper p-6 lg:p-8">
+        <p class="font-mono text-[9px] uppercase tracking-widest2 text-ink/40">Deterministic</p>
+        <h3 class="mt-3 font-display text-2xl tracking-tight">Queue before anything else</h3>
+        <p class="mt-3 text-sm leading-relaxed text-ink/60">Normalization removes tracking noise, folds www and scheme variants, and deduplicates before a page enters the queue. No model call decides what to crawl.</p>
+      </article>
+      <article class="bg-paper p-6 lg:p-8">
+        <p class="font-mono text-[9px] uppercase tracking-widest2 text-ink/40">Grounded</p>
+        <h3 class="mt-3 font-display text-2xl tracking-tight">Source stays visible</h3>
+        <p class="mt-3 text-sm leading-relaxed text-ink/60">Page boundaries are preserved during aggregation. Every successful page URL is appended to the final document, so each section stays traceable.</p>
+      </article>
+      <article class="bg-paper p-6 lg:p-8">
+        <p class="font-mono text-[9px] uppercase tracking-widest2 text-ink/40">Bounded</p>
+        <h3 class="mt-3 font-display text-2xl tracking-tight">Failures stay failures</h3>
+        <p class="mt-3 text-sm leading-relaxed text-ink/60">The final document is written once, with one title and a source list. There is no evaluation score or revision loop to wait for.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="mt-20 border-t border-ink bg-ink text-paper">
+    <div class="shell flex flex-col gap-8 py-10 md:flex-row md:items-end md:justify-between">
+      <div>
+        <p class="font-mono text-[9px] uppercase tracking-widest2 text-acid">Sitewright / local-first</p>
+        <p class="mt-2 max-w-md font-display text-2xl leading-snug">One URL in. One evaluated knowledgebase out.</p>
+      </div>
+      <div class="flex flex-wrap gap-6 font-mono text-[9px] uppercase tracking-widest2 text-paper/50">
+        <a class="hover:text-acid" href="new-crawl.html">New crawl</a>
+        <a class="hover:text-acid" href="history.html">History</a>
+        <a class="hover:text-acid" href="settings.html">Settings</a>
+        <a class="hover:text-acid" href="/docs">API docs</a>
+      </div>
+      <p class="font-mono text-[8px] uppercase tracking-widest2 text-paper/30">© <span data-year></span> / run it locally</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

@@ -21,6 +21,7 @@ build/
 dist/
 *.egg-info/
 *.egg
+/docs
 
 # Environment and secrets
 .env
@@ -40,6 +41,11 @@ agents/coding/code-assistant-agent/code-assistant-agent/layer/.mailboxes/
 # Trained model artifacts
 ml/supervised/weights/
 ml/unsupervised/weights/
+
+# Website crawler runtime output
+agents/crawler/data/crawl_jobs/*.json
+agents/crawler/data/knowledgebases/*.md
+agents/crawler/data/settings.json
 
 # Editors and OS
 .vscode/

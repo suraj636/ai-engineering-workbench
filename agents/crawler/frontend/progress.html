@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live crawl — Sitewright</title>
+  <meta name="description" content="Live stage-by-stage progress for a Sitewright crawl job.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tailwind.css">
+  <link rel="stylesheet" href="css/estimate.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="sticky top-0 z-50 border-b border-ink/20 bg-paper/95 backdrop-blur">
+    <div class="shell flex min-h-[4.25rem] items-center justify-between gap-3">
+      <a href="index.html" class="group flex items-center gap-3">
+        <span class="flex h-9 w-9 items-center justify-center border border-ink bg-ink font-mono text-sm font-bold text-acid transition-colors group-hover:bg-acid group-hover:text-ink">S</span>
+        <span class="leading-none">
+          <span class="block font-mono text-[13px] font-semibold tracking-[0.22em]">SITEWRIGHT</span>
+          <span class="mt-1 block font-mono text-[8px] uppercase tracking-[0.18em] text-ink/45">Knowledgebase engine</span>
+        </span>
+      </a>
+      <nav class="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
+        <a data-nav="dashboard" class="nav-link" href="index.html">Dashboard</a>
+        <a data-nav="new-crawl" class="nav-link" href="new-crawl.html">New crawl</a>
+        <a data-nav="history" class="nav-link" href="history.html">History</a>
+        <a data-nav="settings" class="nav-link" href="settings.html">Settings</a>
+      </nav>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="readiness-pill" data-readiness-pill title="Checking readiness">
+          <span class="status-dot" data-readiness-dot></span>
+          <span data-readiness-text>Checking</span>
+        </div>
+        <a class="btn-primary btn-sm hidden sm:inline-flex" href="new-crawl.html">New crawl</a>
+      </div>
+    </div>
+    <div class="border-t border-ink/10 lg:hidden">
+      <nav class="shell no-scrollbar flex gap-1 overflow-x-auto py-2" aria-label="Mobile">
+        <a data-nav="dashboard" class="nav-link" href="index.html">Dashboard</a>
+        <a data-nav="new-crawl" class="nav-link" href="new-crawl.html">New crawl</a>
+        <a data-nav="history" class="nav-link" href="history.html">History</a>
+        <a data-nav="settings" class="nav-link" href="settings.html">Settings</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell pb-16">
+    <section class="flex flex-col gap-6 border-b border-ink/20 py-10 lg:flex-row lg:items-end lg:justify-between lg:py-14">
+      <div class="min-w-0">
+        <p class="eyebrow flex items-center gap-2"><span class="h-px w-8 bg-ink"></span> Live run / background job</p>
+        <h1 id="job-host" class="display-page mt-4 truncate">Loading job…</h1>
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <span id="status-slot"><span class="badge badge-muted">loading</span></span>
+          <a id="job-url" class="max-w-[38rem] truncate font-mono text-[10px] text-ink/45 underline decoration-ink/20 underline-offset-4 hover:text-ink" href="#" target="_blank" rel="noopener noreferrer">—</a>
+          <span id="job-id" class="font-mono text-[9px] uppercase tracking-wider text-ink/30">—</span>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a data-kb-link class="btn-primary btn-sm pointer-events-none opacity-40" aria-disabled="true" href="#">Knowledgebase</a>
+        <a class="btn-ghost btn-sm" href="history.html">All jobs</a>
+      </div>
+    </section>
+
+    <div id="terminal-banner" class="mt-6 hidden border border-ink bg-acid p-5 shadow-offset-sm sm:items-center sm:justify-between sm:gap-6">
+      <div>
+        <p id="terminal-title" class="font-mono text-[10px] font-semibold uppercase tracking-widest2">Run finished</p>
+        <p id="terminal-text" class="mt-1 text-sm leading-relaxed text-ink/70"></p>
+      </div>
+      <div class="mt-4 flex shrink-0 gap-2 sm:mt-0">
+        <a data-terminal-kb class="btn-primary btn-sm pointer-events-none opacity-40" href="#">Open knowledgebase</a>
+      </div>
+    </div>
+
+    <div class="mt-8 card">
+      <div class="card-header">
+        <div>
+          <p class="eyebrow">Site map</p>
+          <h2 class="mt-1 font-display text-2xl">Live page tree</h2>
+        </div>
+        <span id="tree-count" class="badge badge-muted">0 pages</span>
+      </div>
+      <div id="job-tree" class="p-4">
+        <p class="text-sm text-ink/45">The map appears as soon as links are discovered.</p>
+      </div>
+    </div>
+
+    <div class="mt-6 grid gap-6 lg:grid-cols-12">
+      <div class="space-y-6 lg:col-span-7">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">Execution</p>
+              <h2 class="mt-1 font-display text-2xl">Stage timeline</h2>
+            </div>
+            <span id="route-badge" class="badge badge-muted">route pending</span>
+          </div>
+          <div class="border-b border-ink/15 px-5 py-4">
+            <div class="flex items-start gap-3">
+              <span id="run-spinner" class="spinner mt-1 text-ink/40" aria-hidden="true"></span>
+              <div class="min-w-0">
+                <p id="job-message" class="text-sm font-medium leading-relaxed" aria-live="polite">Loading job status…</p>
+                <p id="job-error" class="mt-1 hidden text-sm leading-relaxed text-rust"></p>
+              </div>
+            </div>
+          </div>
+          <div id="stage-timeline" class="p-5 sm:p-6">
+            <div class="space-y-5" aria-hidden="true">
+              <div class="skeleton h-10 w-full"></div>
+              <div class="skeleton h-10 w-full"></div>
+              <div class="skeleton h-10 w-full"></div>
+            </div>
+          </div>
+          <details class="border-t border-ink/15">
+            <summary class="cursor-pointer px-5 py-3 font-mono text-[9px] uppercase tracking-widest2 text-ink/45 hover:text-ink">Stage history</summary>
+            <ol id="stage-log" class="max-h-56 space-y-2 overflow-y-auto border-t border-ink/10 px-5 py-4 font-mono text-[10px] text-ink/50"></ol>
+          </details>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">Extraction</p>
+              <h2 class="mt-1 font-display text-2xl">Crawled pages</h2>
+            </div>
+            <span id="pages-count" class="font-mono text-[10px] uppercase tracking-wider text-ink/40">0 pages</span>
+          </div>
+          <div class="max-h-[30rem] overflow-auto">
+            <table class="table-base">
+              <thead class="sticky top-0 z-10 bg-paper">
+                <tr>
+                  <th>Page</th>
+                  <th class="hidden sm:table-cell">Section</th>
+                  <th class="hidden md:table-cell">Depth</th>
+                  <th class="hidden lg:table-cell">Chars</th>
+                  <th class="text-right">Status</th>
+                </tr>
+              </thead>
+              <tbody id="pages-body">
+                <tr><td colspan="5" class="py-8 text-center text-sm text-ink/40">Waiting for the first page…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="result-card" class="card hidden">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">Result</p>
+              <h2 class="mt-1 font-display text-2xl">Final knowledgebase</h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="result-meta" class="font-mono text-[9px] uppercase tracking-wider text-ink/40"></span>
+              <a id="result-download" class="btn-primary btn-sm" href="#">Download .md</a>
+            </div>
+          </div>
+          <div class="max-h-[36rem] overflow-auto border-t border-ink/15">
+            <article id="result-article" class="markdown-body p-5 sm:p-7"></article>
+          </div>
+        </div>
+      </div>
+
+      <aside class="space-y-6 lg:col-span-5">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">Counters</p>
+              <h2 class="mt-1 font-display text-2xl">Run numbers</h2>
+            </div>
+            <span id="elapsed" class="font-mono text-[10px] uppercase tracking-wider text-ink/40">—</span>
+          </div>
+          <div class="grid grid-cols-2 gap-px bg-ink/15">
+            <div class="bg-paper p-4"><p class="eyebrow">Discovered</p><p data-stat="discovered" class="mt-2 font-display text-3xl">0</p></div>
+            <div class="bg-paper p-4"><p class="eyebrow">Crawled</p><p data-stat="crawled" class="mt-2 font-display text-3xl">0</p></div>
+            <div class="bg-paper p-4"><p class="eyebrow">Failed</p><p data-stat="failed" class="mt-2 font-display text-3xl text-rust">0</p></div>
+            <div class="bg-paper p-4"><p class="eyebrow">Pending</p><p data-stat="pending" class="mt-2 font-display text-3xl">0</p></div>
+            <div class="bg-paper p-4"><p class="eyebrow">Characters</p><p data-stat="characters" class="mt-2 font-mono text-sm font-semibold">0</p></div>
+            <div class="bg-paper p-4"><p class="eyebrow">Est. tokens</p><p data-stat="tokens" class="mt-2 font-mono text-sm font-semibold">0</p></div>
+            <div class="bg-paper p-4"><p class="eyebrow">Max depth</p><p data-stat="depth" class="mt-2 font-mono text-sm font-semibold">0</p></div>
+          <div class="bg-paper p-4"><p class="eyebrow">Page cap</p><p data-stat="page-limit" class="mt-2 font-mono text-sm font-semibold">0</p></div>
+          </div>
+          <div class="flex items-center justify-between border-t border-ink/15 px-4 py-3">
+            <span class="font-mono text-[9px] uppercase tracking-widest2 text-ink/45">Synthesis</span>
+            <span id="route-label" class="font-mono text-[10px] font-semibold uppercase tracking-wider">Pending</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">Page failures</p>
+              <h2 class="mt-1 font-display text-2xl">What did not load</h2>
+            </div>
+            <span id="failure-count" class="badge badge-muted">0</span>
+          </div>
+          <div id="failure-list" class="p-5">
+            <p class="text-sm text-ink/45">No page-level failures reported.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">Synthesis</p>
+              <h2 class="mt-1 font-display text-2xl">Run notes</h2>
+            </div>
+          </div>
+          <div id="revision-list" class="p-5">
+            <p class="text-sm text-ink/45">No run notes.</p>
+          </div>
+        </div>
+
+        <div class="border border-ink/20 bg-fog/40 p-5">
+          <p class="eyebrow">Safe to leave</p>
+          <p class="mt-2 text-sm leading-relaxed text-ink/55">This page polls the status endpoint every few seconds. Closing it does not stop the crawl — the job record and knowledgebase are written on the server.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="border-t border-ink bg-ink text-paper">
+    <div class="shell flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
+      <p class="font-mono text-[9px] uppercase tracking-widest2 text-paper/40">Sitewright / live execution</p>
+      <p class="font-mono text-[9px] uppercase tracking-widest2 text-paper/30">Polling /api/crawl/:id/status</p>
+    </div>
+  </footer>
+
+  <script src="vendor/marked.min.js"></script>
+  <script src="vendor/purify.min.js"></script>
+  <script type="module" src="js/progress.js"></script>
+</body>
+</html>

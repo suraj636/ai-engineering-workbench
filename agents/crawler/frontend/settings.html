@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Sitewright</title>
+  <meta name="description" content="Configure default crawl limits and inspect service readiness.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tailwind.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="sticky top-0 z-50 border-b border-ink/20 bg-paper/95 backdrop-blur">
+    <div class="shell flex min-h-[4.25rem] items-center justify-between gap-3">
+      <a href="index.html" class="group flex items-center gap-3">
+        <span class="flex h-9 w-9 items-center justify-center border border-ink bg-ink font-mono text-sm font-bold text-acid transition-colors group-hover:bg-acid group-hover:text-ink">S</span>
+        <span class="leading-none">
+          <span class="block font-mono text-[13px] font-semibold tracking-[0.22em]">SITEWRIGHT</span>
+          <span class="mt-1 block font-mono text-[8px] uppercase tracking-[0.18em] text-ink/45">Knowledgebase engine</span>
+        </span>
+      </a>
+      <nav class="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
+        <a data-nav="dashboard" class="nav-link" href="index.html">Dashboard</a>
+        <a data-nav="new-crawl" class="nav-link" href="new-crawl.html">New crawl</a>
+        <a data-nav="history" class="nav-link" href="history.html">History</a>
+        <a data-nav="settings" class="nav-link" href="settings.html">Settings</a>
+      </nav>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="readiness-pill" data-readiness-pill title="Checking readiness">
+          <span class="status-dot" data-readiness-dot></span>
+          <span data-readiness-text>Checking</span>
+        </div>
+        <a class="btn-primary btn-sm hidden sm:inline-flex" href="new-crawl.html">New crawl</a>
+      </div>
+    </div>
+    <div class="border-t border-ink/10 lg:hidden">
+      <nav class="shell no-scrollbar flex gap-1 overflow-x-auto py-2" aria-label="Mobile">
+        <a data-nav="dashboard" class="nav-link" href="index.html">Dashboard</a>
+        <a data-nav="new-crawl" class="nav-link" href="new-crawl.html">New crawl</a>
+        <a data-nav="history" class="nav-link" href="history.html">History</a>
+        <a data-nav="settings" class="nav-link" href="settings.html">Settings</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell pb-20">
+    <section class="grid gap-8 border-b border-ink/20 py-10 lg:grid-cols-12 lg:items-end lg:py-14">
+      <div class="lg:col-span-8">
+        <p class="eyebrow flex items-center gap-2"><span class="h-px w-8 bg-ink"></span> Configuration / local defaults</p>
+        <h1 class="display-page mt-4 max-w-3xl">Set the guardrails.</h1>
+        <p class="mt-5 max-w-2xl text-sm leading-relaxed text-ink/55">Saved crawl defaults are applied when a request omits options. Per-crawl choices can still override them on the New Crawl page.</p>
+      </div>
+      <div class="lg:col-span-4 lg:text-right">
+        <p id="settings-save-state" class="font-mono text-[9px] uppercase tracking-widest2 text-ink/40">Loading defaults…</p>
+      </div>
+    </section>
+
+    <div class="mt-8 grid gap-8 lg:grid-cols-12">
+      <section class="lg:col-span-7">
+        <form id="settings-form" class="card">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">Default crawl options</p>
+              <h2 class="mt-1 font-display text-3xl">Crawl limits</h2>
+            </div>
+            <span class="badge badge-muted">saved in data/settings.json</span>
+          </div>
+
+          <div class="grid gap-5 p-5 sm:grid-cols-2 sm:p-7">
+            <div class="border border-ink/15 bg-fog/20 p-4">
+              <label class="field-label" for="max-depth">Maximum crawl depth</label>
+              <input id="max-depth" class="input" type="number" min="0" max="8" step="1" required>
+              <p class="field-hint">Homepage is depth 0. Depth 2 covers the homepage and two link levels.</p>
+            </div>
+            <div class="border border-ink/15 bg-fog/20 p-4">
+              <label class="field-label" for="max-pages">Maximum pages</label>
+              <input id="max-pages" class="input" type="number" min="1" max="5000" step="1" required>
+              <p class="field-hint">Includes the homepage. Failed pages count against the cap.</p>
+            </div>
+            <div class="border border-ink/15 bg-fog/20 p-4">
+              <label class="field-label" for="concurrency">Browser concurrency</label>
+              <input id="concurrency" class="input" type="number" min="1" max="24" step="1" required>
+              <p class="field-hint">Chromium pages rendering at the same time.</p>
+            </div>
+            <div class="border border-ink/15 bg-fog/20 p-4">
+              <label class="field-label" for="batch-size">URLs per crawl batch</label>
+              <input id="batch-size" class="input" type="number" min="1" max="200" step="10" required>
+              <p class="field-hint">Queued together for progress checkpoints; browser concurrency still limits open tabs.</p>
+            </div>
+            <div class="border border-ink/15 bg-fog/20 p-4">
+              <label class="field-label" for="page-content-cap">Per-page content cap (characters)</label>
+              <input id="page-content-cap" class="input" type="number" min="0" max="500000" step="100" required>
+              <p class="field-hint">0 disables the cap. Lower caps make crawls much faster; full page text stays in the job record.</p>
+            </div>
+            <div class="col-span-full border border-ink/15 bg-fog/20 p-4">
+              <p class="font-mono text-[10px] font-semibold uppercase tracking-wider">Deterministic synthesis</p>
+              <p class="mt-1.5 text-[11px] leading-relaxed text-ink/50">A run ends after extraction, cleaning, and Markdown assembly. No model, API key, or revision loop is involved.</p>
+            </div>
+            <label class="col-span-full flex cursor-pointer items-start gap-3 border border-ink/15 bg-fog/20 p-4" for="dynamic-content">
+              <input id="dynamic-content" type="checkbox" class="mt-0.5 h-4 w-4 accent-acid">
+              <span>
+                <span class="block font-mono text-[10px] font-semibold uppercase tracking-wider">Capture tab content</span>
+                <span class="mt-1.5 block text-[11px] leading-relaxed text-ink/50">Off by default for speed. When enabled, only tab-like controls are clicked; ordinary buttons and links are not activated.</span>
+              </span>
+            </label>
+            <label class="col-span-full flex cursor-pointer items-start gap-3 border border-ink/15 bg-fog/20 p-4" for="discover-sitemaps">
+              <input id="discover-sitemaps" type="checkbox" class="mt-0.5 h-4 w-4 accent-acid">
+              <span>
+                <span class="block font-mono text-[10px] font-semibold uppercase tracking-wider">Sitemap seeding</span>
+                <span class="mt-1.5 block text-[11px] leading-relaxed text-ink/50">Add sitemap URLs to the crawl queue by default. The Deep crawl and Everything levels enable this.</span>
+              </span>
+            </label>
+            <label class="col-span-full flex cursor-pointer items-start gap-3 border border-ink/15 bg-fog/20 p-4" for="scan-full-page">
+              <input id="scan-full-page" type="checkbox" class="mt-0.5 h-4 w-4 accent-acid">
+              <span>
+                <span class="block font-mono text-[10px] font-semibold uppercase tracking-wider">Full-page scrolling</span>
+                <span class="mt-1.5 block text-[11px] leading-relaxed text-ink/50">Scroll each page to trigger lazy-loaded content. Slower; the Everything level enables this.</span>
+              </span>
+            </label>
+          </div>
+
+          <div id="settings-error" class="mx-5 mb-4 hidden border border-rust bg-rust/10 px-4 py-3 text-sm leading-relaxed sm:mx-7" role="alert"></div>
+          <div class="flex flex-col gap-3 border-t border-ink/20 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+            <p class="font-mono text-[9px] uppercase tracking-wider text-ink/40">Environment variables remain read-only here.</p>
+            <button id="save-settings" class="btn-primary" type="submit">Save defaults</button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="space-y-6 lg:col-span-5">
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">Startup checks</p>
+              <h2 class="mt-1 font-display text-3xl">Service readiness</h2>
+            </div>
+            <button id="refresh-readiness" class="btn-ghost btn-sm" type="button">Refresh</button>
+          </div>
+          <div id="readiness-summary" class="border-b border-ink/15 bg-fog/25 px-5 py-4 text-sm leading-relaxed text-ink/55">Checking the application components…</div>
+          <ul id="readiness-components" class="divide-y divide-ink/15">
+            <li class="flex items-center justify-between gap-4 p-4"><span class="skeleton h-3 w-1/3"></span><span class="skeleton h-3 w-1/4"></span></li>
+          </ul>
+          <p class="px-5 py-4 font-mono text-[8px] uppercase leading-relaxed tracking-wider text-ink/35">New crawl requests are blocked until all critical services are ready.</p>
+        </section>
+
+        <section class="card-dark">
+          <div class="border-b border-paper/20 px-5 py-4">
+            <p class="font-mono text-[9px] uppercase tracking-widest2 text-paper/40">Runtime configuration</p>
+            <h2 class="mt-1 font-display text-2xl">Crawler policy</h2>
+          </div>
+          <dl class="grid grid-cols-2 gap-px bg-paper/15">
+            <div class="bg-ink p-4">
+              <dt class="font-mono text-[8px] uppercase tracking-widest2 text-paper/35">Synthesis</dt>
+              <dd class="mt-1 font-mono text-[11px] font-semibold text-paper">Deterministic NLP</dd>
+            </div>
+            <div class="bg-ink p-4">
+              <dt class="font-mono text-[8px] uppercase tracking-widest2 text-paper/35">Model calls</dt>
+              <dd class="mt-1 font-mono text-[11px] font-semibold text-paper">None</dd>
+            </div>
+            <div class="bg-ink p-4">
+              <dt class="font-mono text-[8px] uppercase tracking-widest2 text-paper/35">Robots policy</dt>
+              <dd id="robots-policy" class="mt-1 font-mono text-[11px] font-semibold text-paper">—</dd>
+            </div>
+            <div class="bg-ink p-4">
+              <dt class="font-mono text-[8px] uppercase tracking-widest2 text-paper/35">Sitemaps</dt>
+              <dd id="sitemap-policy" class="mt-1 font-mono text-[11px] font-semibold text-paper">—</dd>
+            </div>
+          </dl>
+          <div class="px-5 py-4">
+            <p class="text-[11px] leading-relaxed text-paper/45">Change crawler behavior and service limits through the project’s <span class="font-mono text-paper/70">.env</span> file, then restart the server.</p>
+          </div>
+        </section>
+
+        <section class="border border-ink/20 bg-fog/40 p-5">
+          <p class="eyebrow">A small guarantee</p>
+          <h2 class="mt-2 font-display text-2xl">No surprise expansion.</h2>
+          <p class="mt-2 text-sm leading-relaxed text-ink/55">The settings page only changes crawl defaults. It cannot disable URL scope checks or bypass robots rules.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="border-t border-ink bg-ink text-paper">
+    <div class="shell flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
+      <p class="font-mono text-[9px] uppercase tracking-widest2 text-paper/40">Sitewright / local settings</p>
+      <p class="font-mono text-[9px] uppercase tracking-widest2 text-paper/30">Credentials stay in environment variables</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/settings.js"></script>
+</body>
+</html>

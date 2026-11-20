@@ -8,7 +8,7 @@
 
 <div align="center">
 
-**10+ projects** · Agents · ML · Deep Learning
+**10+ runnable projects + 1 scaffold** · Agents · ML · Deep Learning
 
 </div>
 
@@ -16,9 +16,9 @@
 
 <div align="center">
 
-<img src="assets/tech-stack.svg" alt="Static technology icons grouped by category: languages and notebooks; agent frameworks and protocols; backend, APIs and services; model providers; ASR and TTS voice services; machine learning, data and inference tools." width="100%" />
+<img src="assets/tech-stack.svg" alt="Static technology icons grouped by category: programming languages, HTML/CSS, SQL and notebooks; agent frameworks and protocols; backend, APIs and services; model providers; ASR and TTS voice services; machine learning, data and inference tools." width="100%" />
 
-<sub>Grouped by **languages & notebooks**, **agentic frameworks & protocols**, **backend & services**, **model providers**, **voice services (ASR/TTS)**, and **ML & data**.</sub>
+<sub>Grouped by **languages, web, queries & notebooks**, **agentic frameworks & protocols**, **backend & services**, **model providers**, **voice services (ASR/TTS)**, and **ML & data**.</sub>
 
 </div>
 
@@ -26,7 +26,7 @@
 
 ## ⚡ Run one now
 
-Every project is self-contained — clone, install its one `requirements.txt`, run it.
+Every project is self-contained — follow its own setup, install, and run instructions.
 
 ```bash
 git clone https://github.com/suraj636/ai-engineering-workbench.git
@@ -36,6 +36,9 @@ cd ai-engineering-workbench
 ```bash
 # 🤖 Ask a DuckDB in plain English
 cd agents/data/dbpilot-platform && pip install -r requirements.txt && uvicorn main:app --reload
+
+# 🕸️ Crawl a website into one navigation-structured knowledgebase
+cd agents/crawler && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/playwright install chromium && bash setup-local.sh && .venv/bin/uvicorn main:app --host 127.0.0.1 --port 8000
 
 # 💳 Categorise a transaction with retrieved few-shot examples (runs fully offline)
 cd agents/rag/transaction-categorization-agent && pip install -r requirements.txt && python manage.py runserver
@@ -54,6 +57,7 @@ cd ml/supervised && pip install -r requirements.txt && python classification/tra
 ### 🤖 Agents — *systems that plan, call tools, retrieve, and act*
 
 *   [🛠️ Code Assistant Agent](agents/coding/code-assistant-agent/) - A coding agent built from zero in 23 progressive layers: tool loop → skills → memory compaction → subagents → background jobs → permissions → MCP → git-worktree isolation
+*   [🕸️ Sitewright Crawler](agents/crawler/) - Recursively crawls internal pages and synthesizes them into one source-attributed, navigation-structured Markdown knowledgebase with deterministic NLP — no LLM involved
 *   [📊 DBPilot](agents/data/dbpilot-platform/) - Plain-English analytics over DuckDB, shipped with a 500-question LLM-as-judge harness across 5 synthetic domains and 5 difficulty tiers
 *   [🖼️ Infographic Generator](agents/media/infographic-media-generator/) - Turns a blog URL into an infographic, judges its own output with a vision model, and regenerates from the critique
 *   [👁️ On-Device Memory Assistant](agents/on-device-memory/ai-assistant/) - Learns your objects from the camera and recalls where you saw them — CLIP + Nomic + Whisper, fully offline, zero API key
@@ -89,6 +93,7 @@ cd ml/supervised && pip install -r requirements.txt && python classification/tra
 ai-engineering-workbench/
 ├── agents/                            # 🤖 agentic systems
 │   ├── coding/code-assistant-agent/
+│   ├── crawler/                        # recursive crawl → navigation-structured Markdown
 │   ├── data/dbpilot-platform/
 │   ├── media/infographic-media-generator/
 │   ├── on-device-memory/ai-assistant/
@@ -114,7 +119,7 @@ ai-engineering-workbench/
 
 ### 🤖 `agents/`
 
-Seven projects, each a self-contained application with its own entry point, dependencies, and configuration. They share three architectural habits:
+Eight entries, including seven runnable projects and one README-only scaffold. Each runnable project is a self-contained application with its own entry point, dependencies, and configuration. They share three architectural habits:
 
 1. **Layered boundaries** — transport never decides, services never render, brain never imports the camera.
 2. **Pluggable providers** — every external model sits behind one interface with a factory (`llm_provider/factory.py`, `tts_factory.py`), so swapping Gemini for Groq or Sarvam for Inworld is a config change.
@@ -136,6 +141,14 @@ agents/
 │           ├── 4. getting_ready_for_real_users/# 13 streaming → 17 sessions
 │           ├── 5. making_it_super_fast/       # 18 parallel → 21 MCP
 │           └── 6. final_enterprise_upgrades/  # 22 Redis mailbox → 23 worktrees
+│
+├── crawler/
+│   ├── main.py                         # FastAPI + static dashboard
+│   ├── backend/
+│   │   ├── agents/                     # LangGraph crawl/extract/synthesize graph
+│   │   ├── api/                        # job, status, download, settings endpoints
+│   │   └── services/                   # Crawl4AI, URL policy, NLP synthesis
+│   └── frontend/                       # responsive vanilla-JS dashboard
 │
 ├── data/dbpilot-platform/
 │   ├── main.py                        # FastAPI + static SPA
