@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>Inference Lab · SmolLM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 2.5 14.2 9.8 21.5 12 14.2 14.2 12 21.5 9.8 14.2 2.5 12 9.8 9.8 12 2.5Z" fill="currentColor"/>
+          <circle cx="12" cy="12" r="2.2" fill="#f3eee3"/>
+        </svg>
+      </div>
+      <div class="brand-copy">
+        <h1>Inference<span class="brand-dot">.</span>Lab</h1>
+        <p>SmolLM · local inference observatory · est. on a laptop</p>
+      </div>
+    </div>
+
+    <div class="topbar-meta">
+      <div class="chip chip-ink">
+        <span class="chip-dot"></span>
+        <span id="model-name">SmolLM-1.7B-Instruct</span>
+      </div>
+      <div class="chip chip-ghost">
+        <span id="device-label">CPU</span>
+        <span class="chip-sep"></span>
+        <span id="threads-label">6 threads</span>
+      </div>
+      <div class="status-pill" id="model-status" data-state="loading">
+        <span class="status-dot"></span>
+        <span id="status-text">warming up</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>PREFILL → DECODE → KV CACHE → SPECULATIVE → VERIFY → REPEAT</span>
+      <span>PREFILL → DECODE → KV CACHE → SPECULATIVE → VERIFY → REPEAT</span>
+      <span>PREFILL → DECODE → KV CACHE → SPECULATIVE → VERIFY → REPEAT</span>
+      <span>PREFILL → DECODE → KV CACHE → SPECULATIVE → VERIFY → REPEAT</span>
+    </div>
+  </div>
+
+  <main class="workspace">
+    <aside class="control-rail panel-card" aria-label="Engine controls">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow eyebrow-orange">01 · Engine</p>
+          <h2>Controls</h2>
+        </div>
+        <span class="stamp stamp-lime">LIVE</span>
+      </div>
+
+      <div class="control-stack">
+        <label class="toggle-row" for="cache-toggle">
+          <span class="toggle-copy">
+            <strong>KV cache</strong>
+            <small>Reuse keys &amp; values</small>
+          </span>
+          <span class="switch">
+            <input id="cache-toggle" type="checkbox" checked />
+            <span></span>
+          </span>
+        </label>
+
+        <label class="toggle-row toggle-spec" for="spec-toggle">
+          <span class="toggle-copy">
+            <strong>Speculative</strong>
+            <small>Draft <em>+</em> verify tokens</small>
+          </span>
+          <span class="switch">
+            <input id="spec-toggle" type="checkbox" />
+            <span></span>
+          </span>
+        </label>
+      </div>
+
+      <div class="control-group">
+        <div class="range-head">
+          <label for="draft-range">Draft tokens</label>
+          <output id="draft-value">3</output>
+        </div>
+        <input id="draft-range" class="range" type="range" min="1" max="8" step="1" value="3" />
+        <p class="hint">How many tokens the 135M draft proposes per step.</p>
+      </div>
+
+      <div class="control-group">
+        <div class="range-head">
+          <label for="max-range">Max new tokens</label>
+          <output id="max-value">64</output>
+        </div>
+        <input id="max-range" class="range" type="range" min="8" max="160" step="8" value="64" />
+      </div>
+
+      <div class="control-group">
+        <div class="range-head">
+          <label for="temp-range">Temperature</label>
+          <output id="temp-value">0.70</output>
+        </div>
+        <input id="temp-range" class="range" type="range" min="0" max="1.5" step="0.05" value="0.7" />
+      </div>
+
+      <div class="control-group">
+        <div class="range-head">
+          <label for="top-p-range">Top-p</label>
+          <output id="top-p-value">0.90</output>
+        </div>
+        <input id="top-p-range" class="range" type="range" min="0.1" max="1" step="0.05" value="0.9" />
+      </div>
+
+      <div class="hazard" aria-hidden="true"></div>
+
+      <div class="prompt-presets">
+        <p class="eyebrow">Quick prompts</p>
+        <div class="preset-grid">
+          <button class="preset" data-prompt="Explain the difference between prefill and decode in two short paragraphs.">Prefill vs decode</button>
+          <button class="preset" data-prompt="Write a tiny Python function that reverses a string, then explain it.">Tiny code</button>
+          <button class="preset" data-prompt="Give me three ideas for a weekend project, one line each.">Weekend ideas</button>
+          <button class="preset" data-prompt="What is a KV cache? Answer in one paragraph.">KV cache</button>
+        </div>
+      </div>
+
+      <p class="fineprint">
+        Speculative mode uses greedy verification. Draft model: SmolLM-135M-Instruct.
+      </p>
+    </aside>
+
+    <section class="chat-column" aria-label="Conversation">
+      <div class="chat-header panel-card">
+        <div class="chat-title">
+          <p class="eyebrow eyebrow-orange">02 · Conversation</p>
+          <h2>Live<br />inference</h2>
+        </div>
+        <div class="chat-header-meta">
+          <span class="stamp stamp-paper" id="chat-status">waiting for model</span>
+          <span class="token-pill" id="token-count">0 tokens</span>
+        </div>
+      </div>
+
+      <div id="message-list" class="message-list panel-card" aria-live="polite">
+        <div class="welcome" id="welcome">
+          <p class="eyebrow eyebrow-orange">SmolLM-1.7B-Instruct · on your CPU</p>
+          <h3>Watch the<br />model <em>think.</em></h3>
+          <p class="welcome-copy">Ask something. Tokens stream in — and every reply carries its own receipt: TTFT, prefill speed, decode speed, and cache size, updating live as the text grows.</p>
+          <div class="welcome-chips">
+            <span class="wc wc-yellow">prefill</span>
+            <span class="wc wc-orange">decode</span>
+            <span class="wc wc-lime">KV cache</span>
+            <span class="wc wc-violet">speculative</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="session-strip panel-card" aria-label="Session averages">
+        <div class="session-head">
+          <span class="session-label">Session averages</span>
+          <span class="session-note" id="session-note">no turns yet</span>
+        </div>
+        <div class="session-values">
+          <div class="session-stat">
+            <span class="ss-label">Turns</span>
+            <strong class="ss-value" id="avg-turns">0</strong>
+          </div>
+          <div class="session-stat">
+            <span class="ss-label">Avg TTFT</span>
+            <strong class="ss-value"><span id="avg-ttft">—</span><small>ms</small></strong>
+          </div>
+          <div class="session-stat">
+            <span class="ss-label">Avg prefill</span>
+            <strong class="ss-value"><span id="avg-prefill">—</span><small>tok/s</small></strong>
+          </div>
+          <div class="session-stat ss-hot">
+            <span class="ss-label">Avg decode</span>
+            <strong class="ss-value"><span id="avg-decode">—</span><small>tok/s</small></strong>
+          </div>
+          <div class="session-stat">
+            <span class="ss-label">Avg cache</span>
+            <strong class="ss-value"><span id="avg-cache">—</span><small>MiB</small></strong>
+          </div>
+          <div class="session-stat">
+            <span class="ss-label">Total tokens</span>
+            <strong class="ss-value" id="avg-total-tokens">0</strong>
+          </div>
+        </div>
+      </div>
+
+      <form id="composer" class="composer panel-card">
+        <label for="prompt-input" class="sr-only">Prompt</label>
+        <textarea id="prompt-input" rows="2" placeholder="Ask the model something…" disabled></textarea>
+        <div class="composer-bar">
+          <span class="composer-hint"><kbd>Enter</kbd> send · <kbd>Shift</kbd>+<kbd>Enter</kbd> newline</span>
+          <div class="composer-actions">
+            <button id="stop-btn" class="btn btn-stop" type="button" hidden>■ Stop</button>
+            <button id="send-btn" class="btn btn-primary" type="submit" disabled>
+              <span>Send</span>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 12h15M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <aside class="inspector panel-card" aria-label="Inference inspector">
+      <div class="inspector-head">
+        <div>
+          <p class="eyebrow eyebrow-orange">03 · X-Ray</p>
+          <h2>Inference inspector</h2>
+        </div>
+        <span class="stamp stamp-yellow">LOCAL</span>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Inspector views">
+        <button class="tab active" type="button" role="tab" data-tab="timeline" aria-selected="true">Timeline</button>
+        <button class="tab" type="button" role="tab" data-tab="cache" aria-selected="false">KV cache</button>
+        <button class="tab" type="button" role="tab" data-tab="spec" aria-selected="false">Speculative</button>
+        <button class="tab" type="button" role="tab" data-tab="bench" aria-selected="false">Bench</button>
+      </div>
+
+      <section class="panel active" id="panel-timeline" role="tabpanel">
+        <div class="panel-title-row">
+          <div>
+            <h3>Generation timeline</h3>
+            <p>Prefill is one batched pass. Decode is one pass per token.</p>
+          </div>
+          <span class="tiny-badge" id="timeline-mode">cache</span>
+        </div>
+        <div class="timeline-wrap">
+          <svg id="timeline-svg" viewBox="0 0 1000 150" role="img" aria-label="Generation timeline">
+            <text x="500" y="82" text-anchor="middle" fill="#6f675a" font-size="12" font-family="monospace">waiting for a generation</text>
+          </svg>
+        </div>
+        <div class="legend">
+          <span><i class="legend-dot prefill"></i>prefill</span>
+          <span><i class="legend-dot decode"></i>decode</span>
+          <span><i class="legend-line"></i>token boundary</span>
+        </div>
+        <div class="event-log" id="event-log">
+          <p class="event-log-title">Event stream</p>
+          <p class="event-log-empty">Waiting for a generation.</p>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-cache" role="tabpanel">
+        <div class="panel-title-row">
+          <div>
+            <h3>KV cache</h3>
+            <p>Keys and values from earlier tokens, reused during decode.</p>
+          </div>
+          <span class="tiny-badge" id="cache-mode">on</span>
+        </div>
+
+        <div class="cache-top">
+          <div>
+            <p class="cache-big"><span id="cache-mib">0.0</span><small>MiB</small></p>
+            <p class="cache-sub" id="cache-tokens">0 cached tokens</p>
+          </div>
+          <div class="cache-ring" id="cache-ring">
+            <span id="cache-percent">0%</span>
+          </div>
+        </div>
+
+        <div class="cache-gauge">
+          <div class="cache-gauge-fill" id="cache-gauge-fill"></div>
+        </div>
+
+        <div class="cache-blocks" id="cache-blocks" aria-hidden="true"></div>
+
+        <div class="stat-grid">
+          <div class="stat"><span>Layers</span><strong id="cache-layers">—</strong></div>
+          <div class="stat"><span>KV heads</span><strong id="cache-heads">—</strong></div>
+          <div class="stat"><span>Head dim</span><strong id="cache-head-dim">—</strong></div>
+          <div class="stat"><span>Per token</span><strong id="cache-per-token">—</strong></div>
+        </div>
+
+        <div class="formula-card">
+          <p class="eyebrow">Memory per token</p>
+          <code>2 × layers × KV heads × head dim × bytes</code>
+          <p id="cache-formula-note">Measured from the live cache tensors.</p>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-spec" role="tabpanel">
+        <div class="panel-title-row">
+          <div>
+            <h3>Speculative decode</h3>
+            <p>Draft tokens are verified in one target forward pass.</p>
+          </div>
+          <span class="tiny-badge" id="spec-mode">off</span>
+        </div>
+
+        <div class="spec-empty" id="spec-empty">
+          <div class="spec-empty-icon">⌁</div>
+          <h4>Speculative is off</h4>
+          <p>Turn it on in the engine controls. The draft model will propose tokens and the target model will verify them.</p>
+        </div>
+
+        <div class="spec-content" id="spec-content" hidden>
+          <div class="spec-top">
+            <div class="accept-ring" id="accept-ring" style="--value: 0">
+              <div class="accept-ring-inner">
+                <strong id="accept-value">0%</strong>
+                <span>accepted</span>
+              </div>
+            </div>
+            <div class="spec-stats">
+              <div class="stat"><span>Draft</span><strong id="spec-draft">0</strong></div>
+              <div class="stat"><span>Accepted</span><strong id="spec-accepted">0</strong></div>
+              <div class="stat"><span>Rejected</span><strong id="spec-rejected">0</strong></div>
+              <div class="stat"><span>Steps</span><strong id="spec-steps">0</strong></div>
+            </div>
+          </div>
+
+          <div class="draft-history">
+            <p class="eyebrow">Recent draft rounds</p>
+            <div id="draft-history" class="draft-rows">
+              <p class="event-log-empty">No draft rounds yet.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-bench" role="tabpanel">
+        <div class="panel-title-row">
+          <div>
+            <h3>Micro benchmark</h3>
+            <p>Compare two short generations with the current model.</p>
+          </div>
+          <span class="tiny-badge">16 tokens</span>
+        </div>
+
+        <div class="bench-actions">
+          <button id="bench-cache" class="btn btn-secondary" type="button">Compare cache</button>
+          <button id="bench-spec" class="btn btn-secondary" type="button">Compare speculative</button>
+        </div>
+        <p class="hint">Cache comparison runs cached vs no-cache. Speculative comparison runs cached baseline vs draft-verify.</p>
+
+        <div id="bench-results" class="bench-results">
+          <p class="event-log-empty">Run a comparison to populate results.</p>
+        </div>
+
+        <div class="formula-card">
+          <p class="eyebrow">Reading the numbers</p>
+          <p>Speculative decoding only wins when the draft is fast and often right. A low acceptance rate can make it slower.</p>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

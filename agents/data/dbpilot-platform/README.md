@@ -4,13 +4,27 @@ Welcome to **DBPilot**, an end-to-end system that allows users to query complex 
 
 In addition to the core platform, this repository contains a comprehensive **Evaluation Framework**. This framework is designed to automatically generate synthetic data, create Q&A test pairs, and rigorously evaluate the AI's performance using both deterministic checks and an LLM-as-a-Judge.
 
+## Interface
+
+The web app opens on a connection screen: enter a DuckDB database path or URL (prefilled with the generated device-management dataset) and click **Connect**. After connecting, the dashboard becomes a two-panel workbench: the assistant chat on the left, and the live result table on the right, with the generated SQL available in an overlay.
+
+![DBPilot dashboard: a sample device-management query with results](screenshots/session.png)
+
+The generated SQL is available in an overlay, so the answer can be audited:
+
+![DBPilot generated SQL overlay](screenshots/session-sql.png)
+
+*Screenshot: static frontend preview with a sample query. The live app also needs `OPENAI_API_KEY` and the generated datasets — run `python eval/generate_datasets.py` and `python eval/generate_qa.py`, then `uvicorn main:app --reload` and open <http://localhost:8000>.*
+
+![DBPilot connection screen](screenshots/homepage.png)
+
 ---
 
 ## 🏗️ Project Architecture
 
 The project is split into three main components:
 
-1. **Frontend (The Client)**: A stunning, glassmorphism-styled Vanilla HTML/CSS/JS application. It runs directly in the browser with no build step required.
+1. **Frontend (The Client)**: A zero-dependency Vanilla HTML/CSS/JS Data Observatory, with a dark analytics cockpit and Ask/Inspect tabs on phones. It runs directly in the browser with no build step required.
 2. **Backend (The API)**: A FastAPI Python server that handles the LangChain pipeline (Schema Extraction -> SQL Generation -> Execution -> Answer Synthesis).
 3. **Evaluation Framework (The Tester)**: A suite of Python scripts that generate synthetic DuckDB datasets and automate the testing of the NLQ Platform to catch regressions.
 
@@ -31,7 +45,7 @@ Contains the FastAPI server and LangChain agents that power the platform.
 ### `frontend/` - The User Interface
 A sleek, zero-dependency web interface.
 * `index.html`: The main dashboard containing the connection screen and the chat interface.
-* `style.css`: Premium glassmorphism styling, floating background animations, and layout grids.
+* `style.css`: Data Observatory design system with a dark cockpit, signal colors, and responsive Ask/Inspect panels.
 * `script.js`: Handles API requests (`fetch`) to the backend, updates the chat history, and renders the live data table and SQL debugger.
 
 ### `eval/` - The Evaluation Framework

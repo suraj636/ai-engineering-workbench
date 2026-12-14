@@ -2,7 +2,17 @@
 
 An AI-powered agent built with Google's Agentic Development Kit (ADK) and Gemini models that automatically transforms blog posts into professional infographics.
 
-The application features a robust FastAPI backend combined with a beautiful, modern Vanilla JavaScript frontend styled with glassmorphism.
+The application features a robust FastAPI backend combined with a spatial-canvas Vanilla JavaScript frontend.
+
+## Interface
+
+The studio pairs a one-field brief (blog URL) with a proof sheet. The process list on the left shows fetch → design → critique → regenerate; the generated poster lands in the proof sheet with a download action.
+
+![Infographic studio with a generated poster](screenshots/result.png)
+
+*Screenshot: UI preview; the poster is sample output. Generating an infographic needs the backend dependencies plus Google Cloud Vertex AI / Gemini credentials (see Setup below); then run `uvicorn main:app --reload` and open <http://localhost:8000>. On phones the canvas switches between Brief and Artboard instead of stacking both sheets.*
+
+![Infographic studio: empty proof sheet](screenshots/homepage.png)
 
 ## 📂 Project Structure
 
@@ -18,7 +28,7 @@ media_agent/
 │
 └── frontend/
     ├── index.html         # Frontend interface
-    ├── style.css          # Styling, dark mode, glassmorphism
+    ├── style.css          # Spatial-canvas styling and responsive layout
     └── script.js          # API interactions
 ```
 

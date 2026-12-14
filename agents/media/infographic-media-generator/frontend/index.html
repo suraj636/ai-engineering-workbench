@@ -3,61 +3,204 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Media Agent | Infographic Generator</title>
-    <meta name="description" content="Generate beautiful professional infographics from blog URLs using AI.">
-    <!-- Google Fonts for Modern Typography -->
+    <title>Infographic Atelier · Spatial Canvas</title>
+    <meta name="description" content="Turn a blog post into a generated, self-critiqued infographic on an editorial canvas.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <div class="background-blobs">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
+    <div class="canvas-field" aria-hidden="true">
+        <div class="dot-grid"></div>
+        <span class="coord coord-a">x 0480</span>
+        <span class="coord coord-b">y 0920</span>
+        <span class="coord coord-c">artboard · 1600 × 900</span>
+        <span class="snap-line snap-x"></span>
+        <span class="snap-line snap-y"></span>
     </div>
-    
-    <div class="container">
-        <header>
-            <h1>AI Media Agent</h1>
-            <p>Transform your blog posts into stunning professional infographics in seconds.</p>
-        </header>
 
-        <main>
-            <form id="generate-form" class="glass-panel">
-                <div class="input-group">
+    <header class="top-rail">
+        <div class="brand">
+            <div class="brand-mark">IA</div>
+            <div class="brand-copy">
+                <h1>Infographic Atelier</h1>
+                <p>AI Media Agent · spatial canvas</p>
+            </div>
+        </div>
+        <div class="zoom-cluster" aria-hidden="true">
+            <span class="zoom-btn">−</span>
+            <span class="zoom-value">68%</span>
+            <span class="zoom-btn">+</span>
+            <span class="divider"></span>
+            <span class="tool-dot tool-active"></span>
+            <span class="tool-dot"></span>
+            <span class="tool-dot"></span>
+        </div>
+        <div class="rail-meta">
+            <span class="pill">Google ADK</span>
+            <span class="pill pill-ghost">Gemini</span>
+            <span class="stamp">SELF-CRITIQUE LOOP</span>
+        </div>
+    </header>
+
+    <div class="workspace">
+        <nav class="layer-rail" aria-label="Canvas tools">
+            <button class="rail-tool active" type="button" aria-label="Brief">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3.5h9l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M14.5 3.5V8H19M8.5 12h7M8.5 15.5h5"/></svg>
+                <span>Brief</span>
+            </button>
+            <button class="rail-tool" type="button" aria-label="Render">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4.5 17 5-5 4.5 4 3-2.5 3 3.5"/></svg>
+                <span>Render</span>
+            </button>
+            <button class="rail-tool" type="button" aria-label="Critique">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4.5 6v5.5c0 4.4 3.2 8.1 7.5 9.5 4.3-1.4 7.5-5.1 7.5-9.5V6L12 3Z"/><path d="m8.8 11.8 2.2 2.2 4.3-4.4"/></svg>
+                <span>Critique</span>
+            </button>
+            <button class="rail-tool" type="button" aria-label="History">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5v5h5"/><path d="M5.2 14.5a7.5 7.5 0 1 0 .5-6.2L4 10"/><path d="M12 8v4.5l3 2"/></svg>
+                <span>History</span>
+            </button>
+            <div class="rail-spacer"></div>
+            <span class="rail-index">01</span>
+        </nav>
+
+        <main class="stage" id="canvas-stage" data-view="brief">
+            <nav class="mobile-canvas-nav" aria-label="Canvas sections">
+                <button class="mobile-canvas-tab active" type="button" data-view="brief" aria-selected="true">Brief</button>
+                <button class="mobile-canvas-tab" type="button" data-view="proof" aria-selected="false">Artboard</button>
+            </nav>
+
+            <section class="brief-sheet" aria-label="Creative brief">
+                <span class="sheet-tab">BRIEF · 01</span>
+                <span class="pin pin-a" aria-hidden="true"></span>
+                <span class="pin pin-b" aria-hidden="true"></span>
+
+                <p class="eyebrow">Layer 01 · Input</p>
+                <h2>Turn a post<br>into a <em>poster.</em></h2>
+                <p class="lede">Drop a blog URL onto the canvas. The agent reads it, writes a visual brief, renders an infographic, then critiques its own work.</p>
+
+                <form id="generate-form" class="brief-form">
                     <label for="url-input">Blog URL</label>
-                    <input 
-                        type="url" 
-                        id="url-input" 
-                        name="url" 
-                        placeholder="https://your-blog-post-url.com" 
-                        required
-                        autocomplete="off"
-                    >
-                </div>
-                <button type="submit" id="submit-btn">
-                    <span class="btn-text">Generate Infographic</span>
-                    <span class="spinner hidden"></span>
-                </button>
-                <div id="status-message" class="status-message hidden">Initializing...</div>
-            </form>
+                    <div class="url-field">
+                        <span class="url-prefix">https://</span>
+                        <input
+                            type="url"
+                            id="url-input"
+                            name="url"
+                            placeholder="your-blog-post-url.com"
+                            required
+                            autocomplete="off"
+                        >
+                    </div>
+                    <button type="submit" id="submit-btn" class="generate-btn">
+                        <span class="btn-text">Drop onto canvas</span>
+                        <span class="spinner hidden" aria-hidden="true"></span>
+                        <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+                    </button>
+                    <div id="status-message" class="status-message hidden">Initializing…</div>
+                </form>
 
-            <div id="result-container" class="glass-panel hidden">
-                <h2>Generated Infographic</h2>
-                <div id="image-wrapper">
-                    <!-- Image will be injected here -->
+                <div class="pipeline">
+                    <p class="pipeline-title">Agent layers <span>4 passes</span></p>
+                    <ol class="process">
+                        <li><b>01</b><span><strong>Fetch</strong><small>Read the post and pull out the argument.</small></span></li>
+                        <li><b>02</b><span><strong>Design</strong><small>Write a visual brief and generate the image.</small></span></li>
+                        <li><b>03</b><span><strong>Critique</strong><small>Judge clarity, hierarchy, and fidelity.</small></span></li>
+                        <li><b>04</b><span><strong>Regenerate</strong><small>Rebuild from the critique, not from scratch.</small></span></li>
+                    </ol>
                 </div>
-                <div class="actions">
-                    <a id="download-btn" class="btn secondary hidden" download>Download Image</a>
+
+                <div class="sheet-foot">
+                    <span>GEMINI · ADK</span>
+                    <span>OUTPUT 16:9</span>
                 </div>
-            </div>
-            
-            <div id="error-container" class="glass-panel error hidden">
-                <!-- Error messages will be injected here -->
-            </div>
+            </section>
+
+            <section class="proof-board" aria-label="Proof sheet">
+                <header class="proof-head">
+                    <div>
+                        <p class="eyebrow">Layer 02 · Artboard</p>
+                        <h2>Proof sheet</h2>
+                    </div>
+                    <div class="proof-meta">
+                        <span class="badge">16:9</span>
+                        <span class="badge badge-ghost">v1 → v2</span>
+                        <span class="live-dot"><i></i> canvas</span>
+                    </div>
+                </header>
+
+                <div class="proof-frame">
+                    <div class="frame-corner tl"></div>
+                    <div class="frame-corner tr"></div>
+                    <div class="frame-corner bl"></div>
+                    <div class="frame-corner br"></div>
+                    <span class="frame-label">ARTBOARD 01 · 1600 × 900</span>
+
+                    <div id="placeholder" class="placeholder">
+                        <div class="placeholder-inner">
+                            <span class="placeholder-stamp">AWAITING BRIEF</span>
+                            <div class="wireframe" aria-hidden="true">
+                                <span class="wf-title"></span>
+                                <span class="wf-line"></span>
+                                <span class="wf-line short"></span>
+                                <div class="wf-grid">
+                                    <span></span><span></span><span></span>
+                                </div>
+                                <span class="wf-line"></span>
+                            </div>
+                            <p>Paste a URL on the left.<br>The finished poster lands here.</p>
+                        </div>
+                    </div>
+
+                    <div id="result-container" class="hidden">
+                        <div id="image-wrapper"></div>
+                        <div class="actions">
+                            <a id="download-btn" class="btn secondary hidden" download>Download image ↓</a>
+                        </div>
+                    </div>
+
+                    <div id="error-container" class="error hidden"></div>
+                </div>
+
+                <footer class="proof-foot">
+                    <span><i class="dot"></i>Generated images are saved under <code>backend/static/</code>.</span>
+                    <span class="mono">GEMINI · ADK · SELF-CRITIQUE</span>
+                </footer>
+            </section>
+
+            <aside class="inspector" aria-label="Canvas layers">
+                <div class="inspect-head">
+                    <span class="eyebrow">Layers</span>
+                    <span class="inspect-count">04</span>
+                </div>
+                <ul class="layer-list">
+                    <li class="active"><span class="layer-dot"></span><div><strong>Brief</strong><small>input · URL</small></div><em>01</em></li>
+                    <li><span class="layer-dot layer-dot-cobalt"></span><div><strong>Render</strong><small>gemini image</small></div><em>02</em></li>
+                    <li><span class="layer-dot layer-dot-amber"></span><div><strong>Critique</strong><small>rubric judge</small></div><em>03</em></li>
+                    <li><span class="layer-dot layer-dot-ink"></span><div><strong>Proof</strong><small>final artboard</small></div><em>04</em></li>
+                </ul>
+
+                <div class="inspect-block">
+                    <p class="eyebrow">Canvas notes</p>
+                    <p>Every render is judged on clarity, hierarchy, and source fidelity before it reaches the proof sheet.</p>
+                </div>
+
+                <div class="inspect-block inspect-coords">
+                    <div><span>ARTBOARD</span><strong>1600 × 900</strong></div>
+                    <div><span>STAGE</span><strong>68%</strong></div>
+                    <div><span>ENGINE</span><strong>Gemini 2.5</strong></div>
+                </div>
+            </aside>
         </main>
     </div>
+
+    <footer class="canvas-status">
+        <span><b>●</b> CANVAS READY</span>
+        <span class="status-mid">AI MEDIA AGENT · BLOG → INFOGRAPHIC</span>
+        <span>X 0480 · Y 0920</span>
+    </footer>
 
     <script src="/script.js"></script>
 </body>

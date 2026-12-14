@@ -5,6 +5,26 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnText = submitBtn.querySelector('.btn-text');
     const spinner = submitBtn.querySelector('.spinner');
     const statusMessage = document.getElementById('status-message');
+    const canvasStage = document.getElementById('canvas-stage');
+    const mobileCanvasTabs = Array.from(document.querySelectorAll('.mobile-canvas-tab'));
+
+    function setMobileCanvas(view) {
+        if (!canvasStage || !view) return;
+        canvasStage.dataset.view = view;
+        mobileCanvasTabs.forEach((tab) => {
+            const active = tab.dataset.view === view;
+            tab.classList.toggle('active', active);
+            tab.setAttribute('aria-selected', String(active));
+        });
+    }
+
+    mobileCanvasTabs.forEach((tab) => {
+        tab.addEventListener('click', () => setMobileCanvas(tab.dataset.view));
+    });
+
+    function isPhoneLayout() {
+        return window.matchMedia('(max-width: 900px)').matches;
+    }
     
     let statusInterval;
     const staticMessages = [
@@ -18,6 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const resultContainer = document.getElementById('result-container');
     const imageWrapper = document.getElementById('image-wrapper');
     const downloadBtn = document.getElementById('download-btn');
+    const placeholder = document.getElementById('placeholder');
     
     const errorContainer = document.getElementById('error-container');
 
@@ -31,6 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setLoadingState(true);
         resultContainer.classList.add('hidden');
         errorContainer.classList.add('hidden');
+        if (placeholder) placeholder.classList.remove('hidden');
         imageWrapper.innerHTML = '';
         downloadBtn.href = '#';
 
@@ -96,7 +118,9 @@ document.addEventListener('DOMContentLoaded', () => {
         downloadBtn.href = imageUrl;
         downloadBtn.classList.remove('hidden');
         
+        if (placeholder) placeholder.classList.add('hidden');
         resultContainer.classList.remove('hidden');
+        if (isPhoneLayout()) setMobileCanvas('proof');
         
         // Smooth scroll to result
         resultContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -105,5 +129,6 @@ document.addEventListener('DOMContentLoaded', () => {
     function showError(message) {
         errorContainer.textContent = message;
         errorContainer.classList.remove('hidden');
+        if (placeholder) placeholder.classList.remove('hidden');
     }
 });

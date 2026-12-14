@@ -7,6 +7,18 @@ A real-time phone agent built on **Plivo**, **AssemblyAI Universal Streaming**, 
 - **Barge-in:** speech during a reply cancels LLM and TTS and clears the caller's playback. The agent stays interruptible until the queued audio has played out.
 - **State:** live calls and runtime config are in memory. Finished calls are saved to SQLite (`data/calls.db`, `DB_PATH`).
 
+## Interface
+
+The dashboard is a sidebar console — **Model config, Inbound call, Outbound call, Live call, Web call, Cost & latency** — with status pills (events/API, rates, network check, warm-up) across the top. The **Live call** view is the centerpiece: a running dialogue with per-turn TTFT/TTFA metrics, a detection log, and live duration/token/cost counters.
+
+![Live call: a three-turn sample conversation](screenshots/live-conversation.png)
+
+![Barge-in: the caller interrupts the agent, and the turn is cancelled](screenshots/live-bargein.png)
+
+![Telephony Agent dashboard: Web call page](screenshots/homepage.png)
+
+*Screenshots: static frontend previews with sample call data. The live dashboard needs Python 3.12+, provider keys in `.env`, and `uvicorn main:app --host 0.0.0.0 --port 8000` — see Quick start below. Note: server start opens warm-up provider sessions.*
+
 ## Quick start
 
 Needs Python 3.12+ (3.13 works via `audioop-lts`), a Plivo number, and AssemblyAI and Sarvam keys. An Inworld or Speechify key is needed only if you use them.

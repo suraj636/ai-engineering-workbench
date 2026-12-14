@@ -5,9 +5,9 @@ import jax
 import jax.numpy as jnp
 import flax.nnx as nnx
 from tokenizers import Tokenizer
-import gradio as gr
 
 from src.config import *
+from src.demo_ui import build_demo, launch_demo_ui
 from src.model import MiniGPT
 
 logger = logging.getLogger(__name__)
@@ -100,17 +100,8 @@ def launch_demo():
         state["rng"] = new_rng
         return text
 
-    demo = gr.Interface(
-        fn=create_story,
-        inputs=[
-            gr.Textbox(label="Story Prompt", placeholder="Once upon a time..."),
-            gr.Slider(minimum=0.1, maximum=1.5, value=0.8, step=0.01, label="Temperature"),
-            gr.Slider(minimum=1, maximum=200, value=50, step=1, label="Max Tokens"),
-        ],
-        outputs=["text"],
-        title="MiniGPT Story Generator"
-    )
-    demo.launch(share=True)
+    demo = build_demo(create_story)
+    launch_demo_ui(demo, share=True)
 
 if __name__ == "__main__":
     launch_demo()

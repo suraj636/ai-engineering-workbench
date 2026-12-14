@@ -1,6 +1,9 @@
 # Root-level AGENTS.md (local only)
 /AGENTS.md
 
+# Local planning and implementation notes
+/docs/
+
 # Python
 __pycache__/
 *.py[cod]

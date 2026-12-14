@@ -17,6 +17,14 @@ mic ──▶ Whisper ──▶ "this is my mug" ────┘
 
 [Components](#components-at-a-glance) · [TEACH flow](#the-teach-flow-component-by-component) · [ASK flow](#the-ask-flow-component-by-component) · [Quick start](#run-it)
 
+## Interface
+
+The browser UI is split in two: the live camera view on the left, and the **Assistant Memory** panel on the right. The panel shows the current object label, a match gauge between “remembers” and “sees now”, and the main controls — **TAP · TEACH** (name what the camera sees), **TAP · ASK** (ask where an object was last seen), **MEMORY**, and camera selection — plus a voice on/off toggle. The same layout adapts to phones in portrait.
+
+![On-device memory assistant UI: camera view and memory panel](screenshots/homepage.png)
+
+*Screenshot: a scripted preview over the real page, with a sample frame and recall state so the layout is visible. Run it for real with `uv run python app.py` (Python 3.12+; first run downloads the CLIP, Nomic and Whisper models) and open the local URL it prints. On phones the feed and memory panel share one viewport; the memory panel scrolls internally.*
+
 ## The shape of the code
 
 The working code is grouped by responsibility. `app.py` stays at the project

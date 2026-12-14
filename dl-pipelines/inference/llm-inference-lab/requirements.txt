@@ -1,0 +1,6 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+torch>=2.2
+transformers>=5.0
+accelerate>=0.33
+huggingface_hub>=0.24

@@ -1,8 +1,11 @@
 const DOM = {
     connectScreen: document.getElementById('connection-screen'),
     dashboardScreen: document.getElementById('dashboard-screen'),
+    dashboardContent: document.getElementById('dashboard-content'),
+    mobileDashTabs: Array.from(document.querySelectorAll('.mobile-dash-tab')),
     connectForm: document.getElementById('connect-form'),
     dbPathInput: document.getElementById('db-path'),
+    connectedPath: document.getElementById('connected-path'),
     disconnectBtn: document.getElementById('disconnect-btn'),
     homeBtn: document.getElementById('home-btn'),
     
@@ -22,15 +25,33 @@ const DOM = {
 let currentDbPath = '';
 const API_URL = 'http://localhost:8000/api/query';
 
+// --- Mobile panel switching ---
+function setMobilePanel(panel) {
+    if (!DOM.dashboardContent || !panel) return;
+    DOM.dashboardContent.dataset.panel = panel;
+    DOM.mobileDashTabs.forEach(tab => {
+        const active = tab.dataset.panel === panel;
+        tab.classList.toggle('active', active);
+        tab.setAttribute('aria-selected', String(active));
+    });
+}
+
+DOM.mobileDashTabs.forEach(tab => {
+    tab.addEventListener('click', () => setMobilePanel(tab.dataset.panel));
+});
+
 // --- Screen Management ---
 DOM.connectForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const path = DOM.dbPathInput.value.trim();
     if (path) {
         currentDbPath = path;
+        if (DOM.connectedPath) DOM.connectedPath.textContent = path;
         DOM.connectScreen.classList.remove('active');
         DOM.dashboardScreen.classList.remove('hidden');
         DOM.dashboardScreen.classList.add('active');
+        document.body.classList.add('dashboard-open');
+        setMobilePanel('chat');
     }
 });
 
@@ -39,6 +60,7 @@ DOM.disconnectBtn.addEventListener('click', () => {
     DOM.dashboardScreen.classList.remove('active');
     DOM.dashboardScreen.classList.add('hidden');
     DOM.connectScreen.classList.add('active');
+    document.body.classList.remove('dashboard-open');
 });
 
 DOM.homeBtn.addEventListener('click', () => {
@@ -47,6 +69,7 @@ DOM.homeBtn.addEventListener('click', () => {
     DOM.dashboardScreen.classList.remove('active');
     DOM.dashboardScreen.classList.add('hidden');
     DOM.connectScreen.classList.add('active');
+    document.body.classList.remove('dashboard-open');
 });
 
 // --- Chat & Query Management ---
@@ -91,6 +114,7 @@ async function handleSend() {
         
         // Render Table Data
         renderTable(data.raw_data);
+        if (window.matchMedia('(max-width: 900px)').matches) setMobilePanel('data');
         
         // Show SQL
         if (data.generated_sql) {
