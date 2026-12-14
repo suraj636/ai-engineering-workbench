@@ -1,0 +1,516 @@
+/* Site estimate panel: graph + extraction tiers.
+   Plain CSS so the static frontend needs no build step. */
+
+.est-panel {
+  border-top: 1px solid rgba(24, 24, 22, 0.2);
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .est-panel {
+    padding: 1.5rem 1.75rem 1.75rem;
+  }
+}
+
+.est-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.est-title {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.est-meta {
+  font-family: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: rgba(24, 24, 22, 0.5);
+}
+
+.est-status {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  color: rgba(24, 24, 22, 0.6);
+  padding: 0.75rem 0;
+}
+
+.est-error {
+  border: 1px solid #f05a35;
+  background: rgba(240, 90, 53, 0.08);
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin-bottom: 0.75rem;
+}
+
+/* Statistics dashboard */
+.est-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: rgba(24, 24, 22, 0.22);
+  border: 1px solid #181816;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 768px) {
+  .est-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.est-stat {
+  background: #f3f0e8;
+  padding: 0.85rem 1rem 0.9rem;
+  min-width: 0;
+}
+
+.est-stat.is-accent {
+  background: #d8ff3e;
+}
+
+.est-stat-label {
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 8.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: rgba(24, 24, 22, 0.5);
+}
+
+.est-stat.is-accent .est-stat-label {
+  color: rgba(24, 24, 22, 0.65);
+}
+
+.est-stat-value {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-top: 0.3rem;
+  overflow-wrap: anywhere;
+}
+
+.est-stat-detail {
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 8.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(24, 24, 22, 0.45);
+  margin-top: 0.35rem;
+}
+
+/* Graph */
+#crawl-form {
+  min-width: 0;
+}
+
+/* The precompiled Tailwind CSS has no lg:col-span-12 utility, so span the
+   full grid explicitly now that the sidebar is gone. */
+#crawl-form {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 1024px) {
+  #crawl-form {
+    grid-column: 1 / -1;
+  }
+}
+
+.est-graph-wrap {
+  max-width: 100%;
+  height: clamp(320px, 46vh, 520px);
+  border: 1px solid rgba(24, 24, 22, 0.25);
+  background:
+    radial-gradient(circle at 18% 50%, rgba(91, 141, 239, 0.1), transparent 45%),
+    radial-gradient(circle at 78% 35%, rgba(155, 108, 174, 0.1), transparent 45%),
+    linear-gradient(to right, rgba(24, 24, 22, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 24, 22, 0.035) 1px, transparent 1px),
+    #fbfaf5;
+  background-size: auto, auto, 28px 28px, 28px 28px;
+  overflow: hidden;
+  position: relative;
+  cursor: grab;
+  touch-action: none;
+}
+
+.est-graph-wrap.is-dragging {
+  cursor: grabbing;
+}
+
+.est-graph-wrap svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.est-edge {
+  fill: none;
+  stroke-width: 1.4;
+  opacity: 0.5;
+}
+
+.est-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.est-node circle {
+  transition: stroke-width 120ms ease, fill-opacity 120ms ease;
+}
+
+.est-node-card rect {
+  transition: stroke-width 120ms ease, fill-opacity 120ms ease;
+}
+
+.est-node:hover circle,
+.est-node:focus-visible circle,
+.est-node-card:hover rect,
+.est-node-card:focus-visible rect {
+  stroke-width: 3.4;
+  fill-opacity: 1;
+}
+
+.est-card-label {
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 9px;
+  font-weight: 600;
+  fill: #181816;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+.est-node.is-sampled .est-card-label {
+  fill: #f3f0e8;
+}
+
+.est-node.is-section .est-card-label {
+  fill: #d8ff3e;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.est-card-sub {
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 7px;
+  font-weight: 500;
+  fill: rgba(216, 255, 62, 0.72);
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+.est-graph-controls {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1px solid #181816;
+  background: rgba(243, 240, 232, 0.95);
+  padding: 0.2rem;
+}
+
+.est-graph-controls button {
+  width: 26px;
+  height: 26px;
+  border: 1px solid #181816;
+  background: #f3f0e8;
+  color: #181816;
+  font: 700 13px/1 "SFMono-Regular", Menlo, Consolas, monospace;
+  cursor: pointer;
+}
+
+.est-graph-controls button[data-zoom="reset"] {
+  width: auto;
+  padding: 0 0.45rem;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.est-graph-controls button:hover {
+  background: #d8ff3e;
+}
+
+.est-zoom-label {
+  min-width: 34px;
+  text-align: center;
+  font: 9px/1 "SFMono-Regular", Menlo, Consolas, monospace;
+  color: rgba(24, 24, 22, 0.6);
+}
+
+.est-col-label {
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 9px;
+  fill: rgba(24, 24, 22, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+.est-more {
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 10px;
+  fill: rgba(24, 24, 22, 0.6);
+}
+
+.est-tooltip {
+  position: absolute;
+  z-index: 20;
+  max-width: 260px;
+  border: 1px solid #181816;
+  background: #f3f0e8;
+  box-shadow: 3px 3px 0 0 #181816;
+  padding: 0.55rem 0.7rem;
+  font-size: 11px;
+  line-height: 1.45;
+  pointer-events: none;
+}
+
+.est-tooltip .est-tip-url {
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 9.5px;
+  word-break: break-all;
+  color: rgba(24, 24, 22, 0.65);
+  display: block;
+  margin-top: 0.2rem;
+}
+
+.est-tooltip .est-tip-stats {
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(24, 24, 22, 0.55);
+  display: block;
+  margin-top: 0.3rem;
+}
+
+.est-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  padding: 0.6rem 0.2rem 0;
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 8.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: rgba(24, 24, 22, 0.55);
+}
+
+.est-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.est-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.4px solid #181816;
+  display: inline-block;
+}
+
+.est-dot.is-sampled {
+  background: #181816;
+  border-color: #d8ff3e;
+  box-shadow: 0 0 0 1px #181816;
+}
+
+.est-dot.is-estimated {
+  background: #f3f0e8;
+  border-style: dashed;
+}
+
+.est-dot.is-failed {
+  background: rgba(240, 90, 53, 0.4);
+  border-color: #f05a35;
+}
+
+/* Tier cards */
+.est-tiers {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.8rem;
+  margin-top: 1.1rem;
+}
+
+@media (min-width: 760px) {
+  .est-tiers {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.est-tier {
+  text-align: left;
+  border: 1px solid #181816;
+  background: #f3f0e8;
+  padding: 0.9rem 1rem 1rem;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+  position: relative;
+}
+
+.est-tier:hover {
+  transform: translateY(-2px);
+  box-shadow: 3px 3px 0 0 #181816;
+}
+
+.est-tier[aria-pressed="true"] {
+  background: #d8ff3e;
+  box-shadow: 5px 5px 0 0 #181816;
+  transform: translateY(-2px);
+}
+
+.est-tier-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.est-tier-name {
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.est-tier-badge {
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  border: 1px solid #181816;
+  padding: 0.15rem 0.45rem;
+  background: #f3f0e8;
+}
+
+.est-tier-time {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 1.7rem;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-top: 0.55rem;
+}
+
+.est-tier-time small {
+  font-size: 0.85rem;
+  color: rgba(24, 24, 22, 0.55);
+  letter-spacing: 0;
+}
+
+.est-tier-stats {
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(24, 24, 22, 0.6);
+  margin-top: 0.45rem;
+}
+
+.est-tier-desc {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: rgba(24, 24, 22, 0.65);
+  margin-top: 0.5rem;
+}
+
+.est-tier-features {
+  list-style: none;
+  margin: 0.55rem 0 0;
+  padding: 0;
+  border-top: 1px solid rgba(24, 24, 22, 0.2);
+  padding-top: 0.5rem;
+}
+
+.est-tier-features li {
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: rgba(24, 24, 22, 0.6);
+  padding-left: 0.9rem;
+  position: relative;
+}
+
+.est-tier-features li::before {
+  content: "·";
+  position: absolute;
+  left: 0.15rem;
+  font-weight: 700;
+}
+
+.est-custom-note {
+  margin-top: 0.8rem;
+  border: 1px dashed rgba(24, 24, 22, 0.4);
+  padding: 0.55rem 0.8rem;
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: rgba(24, 24, 22, 0.6);
+}
+
+.est-notes {
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.est-notes li {
+  font-size: 11px;
+  line-height: 1.5;
+  color: rgba(24, 24, 22, 0.5);
+  padding-left: 0.9rem;
+  position: relative;
+}
+
+.est-notes li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: rgba(24, 24, 22, 0.3);
+}
+
+.est-skeleton {
+  height: 180px;
+  border: 1px solid rgba(24, 24, 22, 0.15);
+  background: linear-gradient(
+    100deg,
+    #e9e4d8 40%,
+    #f3f0e8 50%,
+    #e9e4d8 60%
+  );
+  background-size: 200% 100%;
+  animation: est-shimmer 1.4s linear infinite;
+}
+
+@keyframes est-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .est-skeleton {
+    animation: none;
+  }
+  .est-tier,
+  .est-node circle {
+    transition: none;
+  }
+}

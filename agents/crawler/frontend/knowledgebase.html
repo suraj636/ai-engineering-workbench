@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Knowledgebase — Sitewright</title>
+  <meta name="description" content="Read, navigate, copy, print, or download a generated Markdown knowledgebase.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tailwind.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="sticky top-0 z-50 border-b border-ink/20 bg-paper/95 backdrop-blur no-print">
+    <div class="shell flex min-h-[4.25rem] items-center justify-between gap-3">
+      <a href="index.html" class="group flex items-center gap-3">
+        <span class="flex h-9 w-9 items-center justify-center border border-ink bg-ink font-mono text-sm font-bold text-acid transition-colors group-hover:bg-acid group-hover:text-ink">S</span>
+        <span class="leading-none">
+          <span class="block font-mono text-[13px] font-semibold tracking-[0.22em]">SITEWRIGHT</span>
+          <span class="mt-1 block font-mono text-[8px] uppercase tracking-[0.18em] text-ink/45">Knowledgebase engine</span>
+        </span>
+      </a>
+      <nav class="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
+        <a data-nav="dashboard" class="nav-link" href="index.html">Dashboard</a>
+        <a data-nav="new-crawl" class="nav-link" href="new-crawl.html">New crawl</a>
+        <a data-nav="history" class="nav-link" href="history.html">History</a>
+        <a data-nav="settings" class="nav-link" href="settings.html">Settings</a>
+      </nav>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="readiness-pill" data-readiness-pill title="Checking readiness">
+          <span class="status-dot" data-readiness-dot></span>
+          <span data-readiness-text>Checking</span>
+        </div>
+        <a class="btn-primary btn-sm hidden sm:inline-flex" href="new-crawl.html">New crawl</a>
+      </div>
+    </div>
+    <div class="border-t border-ink/10 lg:hidden">
+      <nav class="shell no-scrollbar flex gap-1 overflow-x-auto py-2" aria-label="Mobile">
+        <a data-nav="dashboard" class="nav-link" href="index.html">Dashboard</a>
+        <a data-nav="new-crawl" class="nav-link" href="new-crawl.html">New crawl</a>
+        <a data-nav="history" class="nav-link" href="history.html">History</a>
+        <a data-nav="settings" class="nav-link" href="settings.html">Settings</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="shell border-b border-ink/20 py-10 no-print lg:py-14">
+      <div class="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
+        <div class="min-w-0">
+          <p class="eyebrow flex items-center gap-2"><span class="h-px w-8 bg-ink"></span> Knowledgebase / final artifact</p>
+          <h1 id="kb-host" class="display-page mt-4 truncate">Loading…</h1>
+          <div class="mt-4 flex flex-wrap items-center gap-3">
+            <span id="kb-status-slot"><span class="badge badge-muted">loading</span></span>
+            <span id="kb-filename" class="font-mono text-[10px] text-ink/45">—</span>
+            <a id="kb-url" class="max-w-[32rem] truncate font-mono text-[10px] text-ink/40 underline decoration-ink/20 underline-offset-4 hover:text-ink" href="#" target="_blank" rel="noopener noreferrer">—</a>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="copy-button" type="button" class="btn-ghost btn-sm">Copy Markdown</button>
+          <button id="print-button" type="button" class="btn-ghost btn-sm">Print</button>
+          <a id="download-button" class="btn-primary btn-sm pointer-events-none opacity-40" aria-disabled="true" href="#">Download .md</a>
+          <a id="progress-button" class="btn-ghost btn-sm" href="#">Crawl timeline</a>
+        </div>
+      </div>
+
+      <dl id="kb-meta" class="mt-8 grid grid-cols-2 gap-px border border-ink bg-ink sm:grid-cols-4">
+        <div class="bg-paper px-4 py-3">
+          <dt class="font-mono text-[8px] uppercase tracking-widest2 text-ink/40">Words</dt>
+          <dd id="meta-words" class="mt-1 font-mono text-[13px] font-semibold">—</dd>
+        </div>
+        <div class="bg-paper px-4 py-3">
+          <dt class="font-mono text-[8px] uppercase tracking-widest2 text-ink/40">Read time</dt>
+          <dd id="meta-minutes" class="mt-1 font-mono text-[13px] font-semibold">—</dd>
+        </div>
+        <div class="bg-paper px-4 py-3">
+          <dt class="font-mono text-[8px] uppercase tracking-widest2 text-ink/40">Source links</dt>
+          <dd id="meta-coverage" class="mt-1 font-mono text-[13px] font-semibold">—</dd>
+        </div>
+        <div class="bg-paper px-4 py-3">
+          <dt class="font-mono text-[8px] uppercase tracking-widest2 text-ink/40">Sections</dt>
+          <dd id="meta-accuracy" class="mt-1 font-mono text-[13px] font-semibold">—</dd>
+        </div>
+      </dl>
+    </section>
+
+    <div id="kb-loading" class="shell mt-10 grid gap-8 lg:grid-cols-12" aria-hidden="true">
+      <div class="space-y-3 lg:col-span-2">
+        <div class="skeleton h-4 w-3/4"></div>
+        <div class="skeleton h-4 w-2/3"></div>
+        <div class="skeleton h-4 w-4/5"></div>
+        <div class="skeleton h-4 w-1/2"></div>
+      </div>
+      <div class="space-y-4 lg:col-span-7">
+        <div class="skeleton h-14 w-4/5"></div>
+        <div class="skeleton h-4 w-full"></div>
+        <div class="skeleton h-4 w-full"></div>
+        <div class="skeleton h-4 w-3/4"></div>
+        <div class="skeleton h-40 w-full"></div>
+        <div class="skeleton h-4 w-full"></div>
+        <div class="skeleton h-4 w-5/6"></div>
+      </div>
+      <div class="space-y-3 lg:col-span-3">
+        <div class="skeleton h-24 w-full"></div>
+        <div class="skeleton h-24 w-full"></div>
+      </div>
+    </div>
+
+    <div id="kb-empty" class="shell mt-10 hidden"></div>
+
+    <div id="kb-content" class="shell mt-10 hidden pb-20">
+      <div class="grid gap-10 lg:grid-cols-12 lg:gap-8">
+        <aside class="order-2 lg:order-1 lg:col-span-2 no-print">
+          <div class="lg:sticky lg:top-28">
+            <p class="mb-3 font-mono text-[9px] font-semibold uppercase tracking-widest2 text-ink/40">On this page</p>
+            <nav id="toc" class="max-h-[70vh] overflow-y-auto border-l border-ink/10" aria-label="Table of contents"></nav>
+            <button id="back-to-top" type="button" class="mt-5 hidden font-mono text-[9px] uppercase tracking-widest2 text-ink/40 underline decoration-acid decoration-2 underline-offset-4 hover:text-ink">Back to top ↑</button>
+          </div>
+        </aside>
+
+        <article class="order-1 min-w-0 lg:order-2 lg:col-span-7">
+          <div class="card p-5 sm:p-8 lg:p-10">
+            <div id="article" class="markdown-body"></div>
+          </div>
+        </article>
+
+        <aside class="order-3 space-y-6 lg:col-span-3 no-print">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Provenance</p>
+                <h2 class="mt-1 font-display text-2xl">Source pages</h2>
+              </div>
+              <span id="source-count" class="badge badge-muted">0</span>
+            </div>
+            <div id="source-list" class="p-4">
+              <p class="text-sm text-ink/45">Extracting source links…</p>
+            </div>
+          </div>
+
+          <div id="kb-verdict" class="border border-ink/20 bg-fog/40 p-5">
+                <p class="eyebrow">Run status</p>
+                <p id="kb-verdict-text" class="mt-2 text-sm leading-relaxed text-ink/60">Loading run status…</p>
+            <a id="kb-verdict-link" class="mt-3 inline-flex font-mono text-[9px] uppercase tracking-widest2 underline decoration-acid decoration-2 underline-offset-4" href="#">Open crawl timeline</a>
+          </div>
+
+          <div class="border border-ink bg-ink p-5 text-paper">
+            <p class="font-mono text-[9px] uppercase tracking-widest2 text-paper/40">One artifact</p>
+            <p class="mt-2 text-[12px] leading-relaxed text-paper/65">This is the only Markdown file produced by the job. Crawl pages and job metadata stay in JSON under <span class="font-mono text-paper">data/crawl_jobs/</span>.</p>
+          </div>
+
+          <div class="border border-ink/20 p-4">
+            <p class="eyebrow">Job</p>
+            <p id="kb-job-id" class="mt-1 break-all font-mono text-[10px] text-ink/50">—</p>
+            <a class="mt-3 inline-flex font-mono text-[9px] uppercase tracking-widest2 text-ink/45 underline decoration-ink/20 underline-offset-4 hover:text-ink" href="progress.html">Crawl timeline →</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-ink bg-ink text-paper no-print">
+    <div class="shell flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
+      <p class="font-mono text-[9px] uppercase tracking-widest2 text-paper/40">Sitewright / generated artifact</p>
+      <p class="font-mono text-[9px] uppercase tracking-widest2 text-paper/30">Markdown · sanitized render · source attributed</p>
+    </div>
+  </footer>
+
+  <script src="vendor/marked.min.js"></script>
+  <script src="vendor/purify.min.js"></script>
+  <script type="module" src="js/knowledgebase.js"></script>
+</body>
+</html>

@@ -4,13 +4,13 @@
 
 **A hands-on portfolio of AI systems — agents, machine learning, and deep learning.**
 
-**15 projects** · **3 tracks** · **8 browser demos** · **local-first**
+**17 projects** · **3 tracks** · **9 browser demos** · **local-first**
 
 </div>
 
 ## What this is
 
-A single, runnable AI engineering portfolio. The projects span agentic systems, classical ML pipelines, and deep-learning workflows, and each one keeps its own README, setup, and run commands. Most run entirely on a laptop; the cloud-backed projects read their keys from environment variables. Eight projects ship custom browser interfaces, each designed around its own workflow.
+A single, runnable AI engineering portfolio. The projects span agentic systems, classical ML pipelines, and deep-learning workflows, and each one keeps its own README, setup, and run commands. Most run entirely on a laptop; the cloud-backed projects read their keys from environment variables. Nine projects ship custom browser interfaces, each designed around its own workflow.
 
 - **Agents** — planning, tool use, retrieval, memory, permissions, and real-time voice.
 - **ML pipelines** — data preparation, training, evaluation, artifact serialization, and inference.
@@ -18,24 +18,25 @@ A single, runnable AI engineering portfolio. The projects span agentic systems, 
 
 ## Tech stack
 
-<img src="assets/tech-stack.svg" alt="Technology icons grouped by category: languages and notebooks; agent frameworks and protocols; backend, APIs and services; model providers; ASR and TTS voice services; machine learning, data and inference tools." width="100%" />
+<img src="assets/tech-stack.svg" alt="Technology icons grouped by category: languages, web, and notebooks; agent frameworks and protocols; backend, APIs and services; model providers; ASR and TTS voice services; machine learning, data and inference tools." width="100%" />
 
 <sub>Grouped by <strong>languages, web &amp; notebooks</strong>, <strong>agent frameworks &amp; protocols</strong>, <strong>backend &amp; services</strong>, <strong>model providers</strong>, <strong>voice services</strong>, and <strong>ML, data &amp; inference</strong>.</sub>
 
 ## Frontend demos
 
-Eight projects ship a browser interface. The table links to each project.
+Nine projects ship a browser interface. The table links to each project.
 
 | # | Demo | Project | What you can do |
 |---|---|---|---|
-| 01 | Live inference chat | [Inference Lab](dl-pipelines/inference/llm-inference-lab) | Chat with SmolLM on CPU; inspect prefill, decode, turn receipts, live KV-cache bytes, and speculative acceptance |
+| 01 | Live inference chat | [Inference Lab](dl/inference/llm-inference-lab) | Chat with SmolLM on CPU; inspect prefill, decode, turn receipts, live KV-cache bytes, and speculative acceptance |
 | 02 | Natural-language analytics | [DBPilot](agents/data/dbpilot-platform) | Connect a DuckDB database and ask questions in plain English; see the generated SQL and results |
 | 03 | Blog → infographic | [Infographic Generator](agents/media/infographic-media-generator) | Paste a blog URL and get a generated infographic, evaluated and regenerated from feedback |
 | 04 | Real-time voice console | [Telephony Agent](agents/voice-agent/telephony-agent) | Place browser or phone calls, watch live transcripts, and review latency and cost |
 | 05 | Camera memory | [On-Device Memory Assistant](agents/on-device-memory/ai-assistant) | Teach objects from the camera, then ask where and when it last saw them |
-| 06 | Story generation | [MiniGPT Pretraining](dl-pipelines/pretraining/jax-pretraining-workflow) | Prompt a ~3.5M-parameter model trained from scratch on TinyStories |
-| 07 | Toxicity scoring | [Comment Polarity Analyzer](ml-pipelines/nlp/comment-polarity-analyzer) | Score two comments side by side; see six label verdicts and a flagged-label count for each |
-| 08 | Recommendations | [Recommendation Studio](ml-pipelines/recommenders/recommendation-systems) | Search TMDB 5000 movies or Book-Crossing books; pick a title and get ranked recommendations with match scores and reasons |
+| 06 | Story generation | [MiniGPT Pretraining](dl/pretraining/jax-pretraining-workflow) | Prompt a ~3.5M-parameter model trained from scratch on TinyStories |
+| 07 | Toxicity scoring | [Comment Polarity Analyzer](ml/nlp/comment-polarity-analyzer) | Score two comments side by side; see six label verdicts and a flagged-label count for each |
+| 08 | Recommendations | [Recommendation Studio](ml/recommenders/recommendation-systems) | Search TMDB 5000 movies or Book-Crossing books; pick a title and get ranked recommendations with match scores and reasons |
+| 09 | Site crawler | [Sitewright Crawler](agents/crawler) | Crawl an internal site and read the generated navigation-structured Markdown knowledgebase |
 
 The rebuilt interfaces are responsive. On phones, the dashboards switch between compact panels (for example Ask/Inspect, Pick/Selected/Picks, or Brief/Artboard) instead of stacking long pages.
 
@@ -45,7 +46,7 @@ Every project is self-contained. These three cover the range: a fully local CPU 
 
 ```bash
 # Inference Lab — CPU-only, no API key
-cd dl-pipelines/inference/llm-inference-lab
+cd dl/inference/llm-inference-lab
 python -m pip install -r requirements.txt
 python scripts/download_models.py
 python -m uvicorn app:app --host 127.0.0.1 --port 8000
@@ -70,6 +71,7 @@ uv run python app.py
 | Project | What it does | Stack | Status |
 |---|---|---|---|
 | [Code Assistant Agent](agents/coding/code-assistant-agent) | Coding agent built in 23 layers: tool loop, skills, memory compaction, subagents, background jobs, permissions, MCP, sessions, and git-worktree isolation. | Python · Anthropic / LiteLLM · MCP | Implemented |
+| [Sitewright Crawler](agents/crawler) | Recursive crawler that synthesizes internal pages into one source-attributed, navigation-structured Markdown knowledgebase with deterministic NLP. | FastAPI · Playwright · Python | Implemented |
 | [DBPilot](agents/data/dbpilot-platform) | Plain-English analytics over DuckDB, with a synthetic-data generator and a 500-question LLM-as-a-judge harness. | FastAPI · LangChain · DuckDB · JS | Implemented |
 | [Infographic Generator](agents/media/infographic-media-generator) | Turns a blog URL into an infographic, judges its own output with a vision model, and regenerates from the critique. | Google ADK · Gemini · FastAPI | Implemented |
 | [On-Device Memory Assistant](agents/on-device-memory/ai-assistant) | Learns objects from the camera and recalls where they were seen — CLIP + Nomic + Whisper, fully offline. | CLIP · Nomic · Whisper · Qdrant Edge · OpenCV | Implemented |
@@ -83,11 +85,12 @@ uv run python app.py
 
 | Project | What it does | Stack | Status |
 |---|---|---|---|
-| [Financial AI Pipelines](ml-pipelines/financial/financial-ai-pipelines) | Three scikit-learn pipelines: credit-risk classification, credit-score regression, and customer segmentation, with baselines, metrics, joblib artifacts, and inference scripts. | scikit-learn · pandas · joblib | Implemented |
-| [Comment Polarity Analyzer](ml-pipelines/nlp/comment-polarity-analyzer) | TensorFlow/Keras BiLSTM multi-label toxic-comment classifier trained on Jigsaw data, with a Gradio demo. | TensorFlow/Keras · Gradio | Implemented |
-| [Sentiment Analysis on Social Media](ml-pipelines/nlp/sentiment-analysis-social-media) | Depression-text classification with NLTK preprocessing, TF-IDF features, and Naive Bayes / Random Forest models. | NLTK · scikit-learn · pandas | Implemented |
-| [Textual Analysis of Articles](ml-pipelines/nlp/textual-analysis-articles) | Web-scraping and readability analytics: sentiment polarity, Fog Index, word statistics, and pronoun counts into a structured CSV. | BeautifulSoup · NLTK · pandas | Implemented |
-| [Recommendation Systems](ml-pipelines/recommenders/recommendation-systems) | TMDB 5000 content-based movies and Book-Crossing collaborative books in a two-mode studio with server-side search across ~4,800 movies and ~3,000 books. | pandas · scikit-learn · FastAPI | Implemented |
+| [Supervised Pipelines](ml/supervised) | Credit-risk classification and credit-score regression with baselines, metrics, joblib artifacts, and inference scripts. | scikit-learn · pandas · joblib | Implemented |
+| [Unsupervised Pipeline](ml/unsupervised) | K-Means customer segmentation with silhouette, Calinski-Harabasz, and Davies-Bouldin validation. | scikit-learn · pandas · joblib | Implemented |
+| [Comment Polarity Analyzer](ml/nlp/comment-polarity-analyzer) | TensorFlow/Keras BiLSTM multi-label toxic-comment classifier trained on Jigsaw data, with a Gradio demo. | TensorFlow/Keras · Gradio | Implemented |
+| [Sentiment Analysis on Social Media](ml/nlp/sentiment-analysis-social-media) | Depression-text classification with NLTK preprocessing, TF-IDF features, and Naive Bayes / Random Forest models. | NLTK · scikit-learn · pandas | Implemented |
+| [Textual Analysis of Articles](ml/nlp/textual-analysis-articles) | Web-scraping and readability analytics: sentiment polarity, Fog Index, word statistics, and pronoun counts into a structured CSV. | BeautifulSoup · NLTK · pandas | Implemented |
+| [Recommendation Systems](ml/recommenders/recommendation-systems) | TMDB 5000 content-based movies and Book-Crossing collaborative books in a two-mode studio with server-side search across ~4,800 movies and ~3,000 books. | pandas · scikit-learn · FastAPI | Implemented |
 
 ### DL Pipelines
 
@@ -95,9 +98,9 @@ uv run python app.py
 
 | Project | What it does | Stack | Status |
 |---|---|---|---|
-| [MiniGPT Pretraining](dl-pipelines/pretraining/jax-pretraining-workflow) | A ~3.5M-parameter transformer pretrained from scratch on TinyStories in JAX/Flax NNX, with a custom BPE tokenizer, checkpoints, loss curves, and a Gradio demo. | JAX/Flax NNX · Orbax · Gradio | Implemented |
-| [Gemma 3 Fine-tuning](dl-pipelines/fine-tuning/gemma-3-finetuning) | Parameter-efficient LoRA fine-tuning of Gemma 3 with Unsloth and 4-bit loading on the FineTome-100k conversational dataset. | Unsloth · LoRA · Transformers | Implemented |
-| [Inference Lab](dl-pipelines/inference/llm-inference-lab) | CPU SmolLM chat and inference observatory: prefill/decode telemetry, live KV-cache measurement, speculative decoding, SSE streaming, and a cache benchmark. | PyTorch · Transformers · FastAPI · JS | Implemented |
+| [MiniGPT Pretraining](dl/pretraining/jax-pretraining-workflow) | A ~3.5M-parameter transformer pretrained from scratch on TinyStories in JAX/Flax NNX, with a custom BPE tokenizer, checkpoints, loss curves, and a Gradio demo. | JAX/Flax NNX · Orbax · Gradio | Implemented |
+| [Gemma 3 Fine-tuning](dl/fine-tuning/gemma-3-finetuning) | Parameter-efficient LoRA fine-tuning of Gemma 3 with Unsloth and 4-bit loading on the FineTome-100k conversational dataset. | Unsloth · LoRA · Transformers | Implemented |
+| [Inference Lab](dl/inference/llm-inference-lab) | CPU SmolLM chat and inference observatory: prefill/decode telemetry, live KV-cache measurement, speculative decoding, SSE streaming, and a cache benchmark. | PyTorch · Transformers · FastAPI · JS | Implemented |
 
 ## Repository layout
 
@@ -107,6 +110,7 @@ ai-engineering-workbench/
 │
 ├── agents/
 │   ├── coding/code-assistant-agent/
+│   ├── crawler/
 │   ├── data/dbpilot-platform/
 │   ├── media/infographic-media-generator/
 │   ├── on-device-memory/ai-assistant/
@@ -115,15 +119,16 @@ ai-engineering-workbench/
 │       ├── transaction-categorization-agent/
 │       └── rag-hybrid-search/
 │
-├── ml-pipelines/
-│   ├── financial/financial-ai-pipelines/
+├── ml/
+│   ├── supervised/
+│   ├── unsupervised/
 │   ├── nlp/
 │   │   ├── comment-polarity-analyzer/
 │   │   ├── sentiment-analysis-social-media/
 │   │   └── textual-analysis-articles/
 │   └── recommenders/recommendation-systems/
 │
-└── dl-pipelines/
+└── dl/
     ├── pretraining/jax-pretraining-workflow/
     ├── fine-tuning/gemma-3-finetuning/
     └── inference/llm-inference-lab/

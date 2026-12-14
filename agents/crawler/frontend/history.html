@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crawl history — Sitewright</title>
+  <meta name="description" content="Browse past website crawls and saved knowledgebases.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tailwind.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="sticky top-0 z-50 border-b border-ink/20 bg-paper/95 backdrop-blur">
+    <div class="shell flex min-h-[4.25rem] items-center justify-between gap-3">
+      <a href="index.html" class="group flex items-center gap-3">
+        <span class="flex h-9 w-9 items-center justify-center border border-ink bg-ink font-mono text-sm font-bold text-acid transition-colors group-hover:bg-acid group-hover:text-ink">S</span>
+        <span class="leading-none">
+          <span class="block font-mono text-[13px] font-semibold tracking-[0.22em]">SITEWRIGHT</span>
+          <span class="mt-1 block font-mono text-[8px] uppercase tracking-[0.18em] text-ink/45">Knowledgebase engine</span>
+        </span>
+      </a>
+      <nav class="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
+        <a data-nav="dashboard" class="nav-link" href="index.html">Dashboard</a>
+        <a data-nav="new-crawl" class="nav-link" href="new-crawl.html">New crawl</a>
+        <a data-nav="history" class="nav-link" href="history.html">History</a>
+        <a data-nav="settings" class="nav-link" href="settings.html">Settings</a>
+      </nav>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="readiness-pill" data-readiness-pill title="Checking readiness">
+          <span class="status-dot" data-readiness-dot></span>
+          <span data-readiness-text>Checking</span>
+        </div>
+        <a class="btn-primary btn-sm hidden sm:inline-flex" href="new-crawl.html">New crawl</a>
+      </div>
+    </div>
+    <div class="border-t border-ink/10 lg:hidden">
+      <nav class="shell no-scrollbar flex gap-1 overflow-x-auto py-2" aria-label="Mobile">
+        <a data-nav="dashboard" class="nav-link" href="index.html">Dashboard</a>
+        <a data-nav="new-crawl" class="nav-link" href="new-crawl.html">New crawl</a>
+        <a data-nav="history" class="nav-link" href="history.html">History</a>
+        <a data-nav="settings" class="nav-link" href="settings.html">Settings</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell pb-20">
+    <section class="flex flex-col gap-7 border-b border-ink/20 py-10 lg:flex-row lg:items-end lg:justify-between lg:py-14">
+      <div>
+        <p class="eyebrow flex items-center gap-2"><span class="h-px w-8 bg-ink"></span> Archive / job records</p>
+        <h1 class="display-page mt-4">Every run leaves a trail.</h1>
+        <p class="mt-5 max-w-2xl text-sm leading-relaxed text-ink/55">Inspect crawl progress, page counts, and open the one Markdown artifact for each completed job.</p>
+      </div>
+      <a class="btn-primary shrink-0" href="new-crawl.html">Start a new crawl <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="mt-8">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <p class="eyebrow">Saved jobs</p>
+            <h2 class="mt-1 font-display text-3xl">Crawl history</h2>
+          </div>
+          <button id="refresh-history" class="btn-ghost btn-sm" type="button">Refresh</button>
+        </div>
+        <div class="grid gap-4 border-b border-ink/15 bg-fog/20 p-4 sm:grid-cols-[1fr_12rem_auto] sm:items-end">
+          <div>
+            <label for="history-search" class="field-label">Search URL or job id</label>
+            <input id="history-search" class="input" type="search" placeholder="example.com">
+          </div>
+          <div>
+            <label for="history-status" class="field-label">Status</label>
+            <select id="history-status" class="select">
+              <option value="">All statuses</option>
+              <option value="running">Running</option>
+              <option value="completed">Completed</option>
+              <option value="failed">Failed</option>
+              <option value="queued">Queued</option>
+            </select>
+          </div>
+          <p id="history-count" class="pb-2 font-mono text-[9px] uppercase tracking-widest2 text-ink/40">Loading jobs…</p>
+        </div>
+        <div id="history-table" class="min-h-[18rem]">
+          <div class="space-y-3 p-5" aria-hidden="true">
+            <div class="skeleton h-12 w-full"></div>
+            <div class="skeleton h-12 w-full"></div>
+            <div class="skeleton h-12 w-full"></div>
+          </div>
+        </div>
+        <div id="history-pagination" class="flex flex-col gap-3 border-t border-ink/15 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <p id="page-label" class="font-mono text-[9px] uppercase tracking-wider text-ink/40">—</p>
+          <div class="flex gap-2">
+            <button id="previous-page" class="btn-ghost btn-sm" type="button" disabled>Previous</button>
+            <button id="next-page" class="btn-ghost btn-sm" type="button" disabled>Next</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-8 grid gap-px border border-ink bg-ink md:grid-cols-3">
+      <article class="bg-paper p-6">
+        <p class="eyebrow">Running</p>
+        <h2 class="mt-2 font-display text-2xl">Pick up where it is</h2>
+        <p class="mt-2 text-sm leading-relaxed text-ink/55">Open the live timeline to see discovered pages, failures, route selection, and each workflow stage.</p>
+      </article>
+      <article class="bg-paper p-6">
+        <p class="eyebrow">Failures</p>
+        <h2 class="mt-2 font-display text-2xl">Read the reason first</h2>
+        <p class="mt-2 text-sm leading-relaxed text-ink/55">Page-level failures and blocked URLs stay in the run record; a partial run still saves its usable pages.</p>
+      </article>
+      <article class="bg-acid p-6">
+        <p class="font-mono text-[9px] uppercase tracking-widest2 text-ink/55">One job / one document</p>
+        <h2 class="mt-2 font-display text-2xl">No output sprawl.</h2>
+        <p class="mt-2 text-sm leading-relaxed text-ink/65">Each successful job points to one final .md file; all intermediate state remains in the JSON job record.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="border-t border-ink bg-ink text-paper">
+    <div class="shell flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
+      <p class="font-mono text-[9px] uppercase tracking-widest2 text-paper/40">Sitewright / run archive</p>
+      <p class="font-mono text-[9px] uppercase tracking-widest2 text-paper/30">JSON records · one Markdown artifact per job</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/history.js"></script>
+</body>
+</html>
