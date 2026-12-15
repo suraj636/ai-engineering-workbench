@@ -1,0 +1,175 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R] /Count 5 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 1233 >>
+stream
+BT
+/F1 11 Tf
+56 760 Td
+14 TL
+(Hybrid Retrieval Field Notes) Tj T*
+(A practical guide to dense embeddings, BM25, reciprocal rank fusion, and reranking.) Tj T*
+() Tj T*
+(Retrieval-augmented generation starts with a simple problem: find the passages that) Tj T*
+(answer a question before a language model writes an answer. A dense retriever embeds the) Tj T*
+(query into the same vector space as every chunk and returns the nearest vectors by) Tj T*
+(cosine similarity. This captures paraphrases well: a question about "time off" can match) Tj T*
+(a passage about "annual leave" even when the words are different. Dense retrieval is) Tj T*
+(less reliable for exact names, product codes, error messages, and rare terms that were) Tj T*
+(not well represented during embedding training.) Tj T*
+() Tj T*
+(A lexical retriever such as BM25 scores documents using term frequency, inverse document) Tj T*
+(frequency, and document length normalization. It is fast, interpretable, and very good) Tj T*
+(at matching exact terms. BM25 does not understand synonyms by itself, so it complements) Tj T*
+(dense retrieval instead of replacing it. The two methods make different mistakes, and) Tj T*
+(that is exactly why hybrid retrieval works.) Tj T*
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 1045 >>
+stream
+BT
+/F1 11 Tf
+56 760 Td
+14 TL
+(Chunking and Metadata) Tj T*
+(Before retrieval, a long PDF has to become small units of meaning called chunks. A) Tj T*
+(fixed-size word window is easy to reason about: this studio uses overlapping windows on) Tj T*
+(each page. Overlap keeps a sentence that crosses a boundary readable in at least one) Tj T*
+(neighboring chunk.) Tj T*
+() Tj T*
+(Every chunk keeps metadata next to its vector. The payload stores the source filename,) Tj T*
+(page number, chunk index, character and word counts, and the tokenized lexical terms) Tj T*
+(used by BM25. Qdrant stores the dense vector and payload together. BM25 is rebuilt from) Tj T*
+(those stored payloads, so the lexical index can be reconstructed after a restart without) Tj T*
+(re-uploading the PDF.) Tj T*
+() Tj T*
+(Page numbers matter for trust. When the system cites page three, a reader can open the) Tj T*
+(PDF and verify the claim. Chunk indexes help engineers debug why a particular passage) Tj T*
+(was retrieved and which rank it held in each mode.) Tj T*
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 1119 >>
+stream
+BT
+/F1 11 Tf
+56 760 Td
+14 TL
+(Reciprocal Rank Fusion) Tj T*
+(Reciprocal rank fusion, or RRF, combines several ranked lists without needing their) Tj T*
+(scores to share a scale. Cosine similarity lives between minus one and one, while BM25) Tj T*
+(scores are unbounded. Adding those raw numbers directly would be arbitrary. RRF only) Tj T*
+(uses the rank of each item in each list.) Tj T*
+() Tj T*
+(For a document d and retriever i, the fused score is the sum of 1 divided by \(k +) Tj T*
+(rank_i\(d\)\). The constant k is commonly set to 60. A document ranked first by dense) Tj T*
+(retrieval contributes 1/61, and a document ranked third by BM25 contributes 1/63. If a) Tj T*
+(chunk appears near the top of both lists, it receives two contributions and rises to the) Tj T*
+(top of the fused list. RRF is robust, simple, and a strong baseline for hybrid search.) Tj T*
+() Tj T*
+(In this studio, dense retrieval returns up to 20 candidates and BM25 returns up to 20) Tj T*
+(candidates. RRF merges them, preserves both ranks on every chunk, and exposes the fused) Tj T*
+(score so you can see why a chunk moved.) Tj T*
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 1198 >>
+stream
+BT
+/F1 11 Tf
+56 760 Td
+14 TL
+(Reranking with a Cross-Encoder) Tj T*
+(First-stage retrieval is optimized for recall. It casts a wide net so the right passage) Tj T*
+(is somewhere in the candidate pool. A reranker is a second stage optimized for) Tj T*
+(precision. A cross-encoder reads the query and each candidate together as one input and) Tj T*
+(produces a relevance score for that pair.) Tj T*
+() Tj T*
+(Because cross-encoders run a transformer forward pass for every candidate, they are) Tj T*
+(slower than dot products over precomputed vectors. That is why a practical pipeline) Tj T*
+(reranks only the top 20 candidates instead of every chunk in the document. The reranker) Tj T*
+(can fix ranking mistakes made by dense search alone and can also improve a fused RRF) Tj T*
+(list.) Tj T*
+() Tj T*
+(Two reranked modes are exposed in the console. Dense plus rerank takes the dense) Tj T*
+(candidate pool and re-orders it with the cross-encoder. Hybrid plus rerank takes the RRF) Tj T*
+(fused candidates and then re-orders them. The BM25-only mode sits between them so the) Tj T*
+(lexical contribution is visible. Comparing all five modes makes the effect of each stage) Tj T*
+(visible.) Tj T*
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 1135 >>
+stream
+BT
+/F1 11 Tf
+56 760 Td
+14 TL
+(Evaluation and Practical Advice) Tj T*
+(Look at the actual chunks, not only the top-one answer. A retrieval system can look) Tj T*
+(correct on one query and fail on a paraphrase, an exact identifier, or a question that) Tj T*
+(spans two pages. Start with a small set of realistic questions, then inspect which mode) Tj T*
+(puts the right passage at rank one and how many relevant chunks appear in the top five.) Tj T*
+() Tj T*
+(Use dense retrieval when users ask conceptual questions in natural language. Use BM25) Tj T*
+(when exact words, codes, or names matter. Use hybrid RRF when queries mix both styles.) Tj T*
+(Add a reranker when the candidate pool is good but the ordering is noisy, and compare) Tj T*
+(latency against the quality gain. On CPU, reranking twenty candidates is measurable but) Tj T*
+(still practical for a local notebook or portfolio demo.) Tj T*
+() Tj T*
+(Finally, keep the pipeline honest. This starter retrieves chunks only; it does not) Tj T*
+(generate an answer. That boundary makes it easier to judge retrieval quality before) Tj T*
+(adding a generator model on top.) Tj T*
+ET
+endstream
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000147 00000 n 
+0000000217 00000 n 
+0000000343 00000 n 
+0000001628 00000 n 
+0000001754 00000 n 
+0000002851 00000 n 
+0000002977 00000 n 
+0000004148 00000 n 
+0000004276 00000 n 
+0000005527 00000 n 
+0000005655 00000 n 
+trailer
+<< /Size 14 /Root 1 0 R >>
+startxref
+6843
+%%EOF

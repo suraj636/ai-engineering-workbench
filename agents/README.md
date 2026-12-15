@@ -2,7 +2,7 @@
 
 Agentic systems and applied LLM applications: planning loops, tool use, retrieval, memory, permissions, and orchestration.
 
-Seven projects are implemented and runnable, plus one scaffold. Each runnable project is a complete application with its own entry point, dependencies, and configuration — nothing here depends on anything else in the workbench.
+Eight projects are implemented and runnable. Each project is a complete application with its own entry point, dependencies, and configuration — nothing here depends on anything else in the workbench.
 
 ---
 
@@ -23,7 +23,7 @@ agents/
 │   └── telephony-agent/               # real-time speech over PSTN
 └── rag/
     ├── transaction-categorization-agent/  # retrieval + confidence calibration
-    └── rag-hybrid-search/                 # scaffold
+    └── rag-retrieval-lab/                 # PDF → Qdrant + BM25 → RRF/rerank
 ```
 
 ---
@@ -72,11 +72,11 @@ agents/
 
 **Result** — A production-shaped telephony agent: Plivo for PSTN, AssemblyAI for streaming STT, Sarvam for the LLM, and three interchangeable TTS providers behind one contract. Handles barge-in (mute before clearing, so no syllable leaks), tracks playout and time-to-first-audio, accounts cost per call, warms providers at startup, and ships a live dashboard with a network check.
 
-### 🧪 [rag-hybrid-search](rag/rag-hybrid-search/) — *scaffold*
+### 🧪 [rag-retrieval-lab](rag/rag-retrieval-lab/)
 
-**Motive** — Reserved for dense + sparse retrieval fusion.
+**Motive** — “Hybrid RAG” usually hides the interesting steps behind one retrieve call. This project exposes the whole retrieval stack: PDF parsing, recursive sentence-aware chunking with sentence overlap, a stored-chunk payload inspector, dense embeddings, BM25 metadata, Qdrant storage, RRF fusion, and cross-encoder reranking.
 
-**Result** — README only. No implementation yet.
+**Result** — A FastAPI studio with a bright Retro Pixel Console UI. On first startup it downloads three arXiv starter papers (Attention Is All You Need, RAG, and LoRA; the last two as 15-page excerpts) into a git-ignored library. Upload a paper, watch five ingest stages complete (read → chunk → embed → store → BM25), then pick from ten curated questions and compare five modes: dense, dense+rerank, BM25 only, hybrid RRF, and hybrid+rerank. Each fetched chunk shows its page, chunk index, score, dense/BM25/RRF ranks, and rerank movement, and a cross-mode snapshot shows the top three results across all five modes. Qdrant runs in embedded local mode; `BAAI/bge-small-en-v1.5`, `cross-encoder/ms-marco-MiniLM-L-6-v2`, and `rank-bm25` run on CPU. No answer generation — retrieval only.
 
 ---
 
@@ -87,6 +87,7 @@ agents/
 | Pluggable providers behind one factory | `llm_provider/factory.py`, `tts_factory.py` |
 | Strict layering — transport never decides | `brain/` ← `vision/` ← `web/` in the on-device assistant |
 | Self-critique loop | infographic generator, coding agent, categoriser |
+| Visible multi-stage pipelines | RAG ingest trace, crawler progress, inference telemetry |
 | Evaluation as a first-class citizen | `dbpilot-platform/eval/`, `categorizer/tests/` |
 | Deterministic decisions around model calls | crawler URL registry, page limits, and token routing |
 | Progressive capability build-up | the coding agent's 23 layers |

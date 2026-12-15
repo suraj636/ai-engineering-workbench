@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Retrieval Lab</title>
+    <meta name="description" content="Upload a PDF, inspect chunking and embedding steps, then compare dense, BM25 hybrid RRF, and reranked retrieval on the same query.">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="crt-layer" aria-hidden="true"></div>
+
+    <div class="app">
+        <header class="console-top">
+            <div class="brand">
+                <div class="brand-chip" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" shape-rendering="crispEdges">
+                        <rect x="14" y="1" width="4" height="4" fill="#ff77b5"/>
+                        <rect x="13" y="4" width="6" height="3" fill="#1c1710"/>
+                        <rect x="4" y="8" width="24" height="20" fill="#ffe158"/>
+                        <rect x="4" y="8" width="24" height="3" fill="#1c1710"/>
+                        <rect x="4" y="25" width="24" height="3" fill="#1c1710"/>
+                        <rect x="4" y="8" width="3" height="20" fill="#1c1710"/>
+                        <rect x="25" y="8" width="3" height="20" fill="#1c1710"/>
+                        <rect x="8" y="13" width="6" height="6" fill="#1c1710"/>
+                        <rect x="18" y="13" width="6" height="6" fill="#1c1710"/>
+                        <rect x="10" y="15" width="2" height="2" fill="#8fe8f0"/>
+                        <rect x="20" y="15" width="2" height="2" fill="#8fe8f0"/>
+                        <rect x="14" y="21" width="4" height="3" fill="#ff77b5"/>
+                        <rect x="2" y="14" width="2" height="6" fill="#1c1710"/>
+                        <rect x="28" y="14" width="2" height="6" fill="#1c1710"/>
+                    </svg>
+                </div>
+                <div class="brand-copy">
+                    <p class="kicker">RETRIEVAL CONSOLE // BUILD 1.0</p>
+                    <h1>RAG RETRIEVAL LAB</h1>
+                </div>
+            </div>
+            <div class="top-status">
+                <span class="status-led"><i id="sys-led"></i><span id="sys-status">BOOT</span></span>
+                <span class="status-tag" id="tag-store">QDRANT</span>
+                <span class="status-tag" id="tag-embed">BGE</span>
+                <span class="status-tag" id="tag-rerank">RERANK</span>
+            </div>
+        </header>
+
+        <nav class="mobile-switch" role="tablist" aria-label="Console view">
+            <button type="button" class="mobile-tab active" data-view="ingest" role="tab" aria-selected="true" aria-controls="ingest-panel">01 / INGEST</button>
+            <button type="button" class="mobile-tab" data-view="query" role="tab" aria-selected="false" aria-controls="query-panel">02 / RETRIEVE</button>
+        </nav>
+
+        <main class="console-grid" id="console-main" data-view="ingest">
+            <section class="pixel-card ingest-card" id="ingest-panel" aria-labelledby="ingest-title">
+                <header class="card-head">
+                    <span class="step-num" aria-hidden="true">01</span>
+                    <div class="card-heading">
+                        <h2 id="ingest-title">INGEST PDF</h2>
+                        <p>PDF &gt; CHUNKS &gt; EMBED &gt; QDRANT + BM25</p>
+                    </div>
+                    <span class="pixel-badge" id="page-limit-badge">MAX 15 PAGES</span>
+                </header>
+
+                <div class="ingest-body">
+                    <div class="file-zone" id="dropzone">
+                        <input id="file-input" class="sr-only" type="file" accept=".pdf,application/pdf">
+                        <div class="file-icon" aria-hidden="true">PDF</div>
+                        <div class="file-copy">
+                            <label for="file-input" class="select-btn" id="select-btn">SELECT PDF</label>
+                            <p class="file-meta" id="file-meta">NO FILE LOADED / DROP OR SELECT</p>
+                        </div>
+                    </div>
+
+                    <div class="sample-library" aria-label="Starter papers">
+                        <div class="sample-head">
+                            <span>STARTER PAPERS</span>
+                            <span>AUTO-DOWNLOAD / 15P MAX</span>
+                        </div>
+                        <div id="sample-row" class="sample-row">
+                            <span class="sample-loading">FETCHING STARTER PAPERS...</span>
+                        </div>
+                    </div>
+
+                    <button type="button" id="upload-btn" class="pixel-btn primary upload-btn" disabled>
+                        <span id="upload-btn-label">UPLOAD TO VECTOR DB</span>
+                        <span aria-hidden="true">&gt;</span>
+                    </button>
+
+                    <p id="upload-error" class="error-line hidden" role="alert"></p>
+
+                    <div class="pipeline-box">
+                        <div class="pipeline-title">
+                            <span>PIPELINE TRACE</span>
+                            <span id="job-state">IDLE</span>
+                        </div>
+                        <ol id="steps" class="steps" aria-live="polite"></ol>
+                    </div>
+
+                    <div id="success-panel" class="success-panel hidden" role="status" aria-live="polite">
+                        <div class="success-head">
+                            <span>[x] INDEX READY</span>
+                            <span>OK</span>
+                        </div>
+                        <div class="stat-grid">
+                            <div class="stat"><strong id="stat-pages">0</strong><span>PAGES</span></div>
+                            <div class="stat"><strong id="stat-chunks">0</strong><span>CHUNKS</span></div>
+                            <div class="stat"><strong id="stat-dims">0</strong><span>DIMS</span></div>
+                            <div class="stat"><strong id="stat-bm25">0</strong><span>BM25 DOCS</span></div>
+                        </div>
+                        <p id="success-note" class="success-note">Vector DB is ready. Open the query console.</p>
+                        <div class="success-actions">
+                            <button type="button" id="go-query" class="pixel-btn ghost small">QUERY CONSOLE &gt;</button>
+                            <button type="button" id="inspect-btn" class="pixel-btn ghost small" disabled>VIEW CHUNKS &gt;</button>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="card-foot">
+                    <span id="foot-embed">CHUNK: RECURSIVE --W / --W OV</span>
+                    <span id="foot-meta">PAGE-AWARE / BGE</span>
+                </footer>
+            </section>
+
+            <section class="pixel-card query-card" id="query-panel" aria-labelledby="query-title">
+                <header class="card-head">
+                    <span class="step-num" aria-hidden="true">02</span>
+                    <div class="card-heading">
+                        <h2 id="query-title">QUERY CONSOLE</h2>
+                        <p>ASK &gt; DENSE / BM25 / RRF / RERANK</p>
+                    </div>
+                    <span class="pixel-badge" id="corpus-badge">NO INDEX</span>
+                </header>
+
+                <form id="query-form" class="query-form" autocomplete="off">
+                    <span class="prompt-mark" aria-hidden="true">&gt;</span>
+                    <label for="query-input" class="sr-only">Question about the indexed PDF</label>
+                    <input id="query-input" type="text" maxlength="500" placeholder="Upload a PDF to enable search" disabled>
+                    <button type="submit" id="query-btn" class="pixel-btn primary query-btn" disabled>RUN QUERY</button>
+                </form>
+
+                <div class="query-meta">
+                    <span id="query-hint">AWAITING INDEXED PDF</span>
+                    <span id="latency">-- MS</span>
+                </div>
+
+                <div id="suggestion-panel" class="suggestion-panel hidden" aria-label="Sample queries">
+                    <div class="suggestion-head">
+                        <span>TRY A QUERY / 10</span>
+                        <span>TAP TO RUN</span>
+                    </div>
+                    <div id="suggestion-list" class="suggestion-list"></div>
+                </div>
+
+                <div class="mode-tabs" role="tablist" aria-label="Retrieval mode">
+                    <button type="button" class="mode-tab active" data-mode="embedding" role="tab" aria-selected="true">
+                        <span class="mode-name">DENSE</span>
+                        <span class="mode-sub">embedding only</span>
+                    </button>
+                    <button type="button" class="mode-tab" data-mode="embedding_rerank" role="tab" aria-selected="false">
+                        <span class="mode-name">DENSE + RERANK</span>
+                        <span class="mode-sub">cross-encoder</span>
+                    </button>
+                    <button type="button" class="mode-tab" data-mode="bm25" role="tab" aria-selected="false">
+                        <span class="mode-name">BM25</span>
+                        <span class="mode-sub">lexical only</span>
+                    </button>
+                    <button type="button" class="mode-tab" data-mode="hybrid_rrf" role="tab" aria-selected="false">
+                        <span class="mode-name">HYBRID RRF</span>
+                        <span class="mode-sub">dense + bm25</span>
+                    </button>
+                    <button type="button" class="mode-tab" data-mode="hybrid_rerank" role="tab" aria-selected="false">
+                        <span class="mode-name">HYBRID + RERANK</span>
+                        <span class="mode-sub">rrf + cross-encoder</span>
+                    </button>
+                </div>
+
+                <p id="mode-explain" class="mode-explain">Dense mode: embed the query, then take the nearest chunks by cosine similarity.</p>
+
+                <div id="compare-panel" class="compare-panel hidden" aria-label="Rank comparison across retrieval modes">
+                    <div class="compare-head">
+                        <span>CROSS-MODE SNAPSHOT / TOP 3</span>
+                        <span>ALL MODES</span>
+                    </div>
+                    <div id="compare-grid" class="compare-grid"></div>
+                </div>
+
+                <div class="results-wrap" id="results-wrap">
+                    <div id="results-empty" class="results-empty">
+                        <div class="ascii-mark" aria-hidden="true">[ AWAITING QUERY ]</div>
+                        <p class="empty-title">NO CHUNKS FETCHED</p>
+                        <p>Index a PDF, then ask a question to compare dense, hybrid RRF, and reranked chunks.</p>
+                    </div>
+                    <div id="results-loading" class="results-empty results-loading hidden" role="status" aria-live="polite">
+                        <div class="ascii-mark" aria-hidden="true">[ SCANNING ]</div>
+                        <p class="empty-title">RUNNING FIVE RETRIEVAL MODES<span class="blink">_</span></p>
+                        <p>Embedding query &gt; dense search &gt; BM25 &gt; RRF &gt; rerank</p>
+                    </div>
+                    <div id="results-list" class="results-list hidden"></div>
+                </div>
+
+                <footer class="card-foot">
+                    <span id="foot-topk">TOP 5 / RRF K=60</span>
+                    <span id="foot-rerank">RERANK: --</span>
+                </footer>
+            </section>
+        </main>
+
+        <footer class="console-foot">
+            <span id="foot-left">LOCAL STACK / QDRANT + BM25 + CROSS-ENCODER</span>
+            <span id="foot-right">READY</span>
+        </footer>
+    </div>
+
+    <div id="inspector" class="inspector hidden" role="dialog" aria-modal="true" aria-labelledby="inspector-title" aria-hidden="true">
+        <div class="inspector-backdrop" data-inspector-close></div>
+        <section class="inspector-window">
+            <header class="inspector-head">
+                <div>
+                    <p class="eyebrow">Stored index / payload viewer</p>
+                    <h2 id="inspector-title">CHUNK INSPECTOR</h2>
+                </div>
+                <button type="button" id="inspector-close" class="pixel-btn ghost small" aria-label="Close chunk inspector">CLOSE [X]</button>
+            </header>
+            <div class="inspector-meta" id="inspector-meta">
+                <span>LOADING STORED CHUNKS...</span>
+            </div>
+            <div class="inspector-body" id="inspector-body">
+                <p class="inspector-empty">Reading the Qdrant payloads...</p>
+            </div>
+            <footer class="inspector-foot">
+                <span id="inspector-config">CHUNK PROFILE / --</span>
+                <span id="inspector-doc">PAYLOAD / --</span>
+            </footer>
+        </section>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/static/script.js"></script>
+</body>
+</html>

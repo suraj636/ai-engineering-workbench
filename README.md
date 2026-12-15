@@ -4,13 +4,13 @@
 
 **A hands-on portfolio of AI systems — agents, machine learning, and deep learning.**
 
-**17 projects** · **3 tracks** · **9 browser demos** · **local-first**
+**17 projects** · **3 tracks** · **10 browser demos** · **local-first**
 
 </div>
 
 ## What this is
 
-A single, runnable AI engineering portfolio. The projects span agentic systems, classical ML pipelines, and deep-learning workflows, and each one keeps its own README, setup, and run commands. Most run entirely on a laptop; the cloud-backed projects read their keys from environment variables. Nine projects ship custom browser interfaces, each designed around its own workflow.
+A single, runnable AI engineering portfolio. The projects span agentic systems, classical ML pipelines, and deep-learning workflows, and each one keeps its own README, setup, and run commands. Most run entirely on a laptop; the cloud-backed projects read their keys from environment variables. Ten projects ship custom browser interfaces, each designed around its own workflow.
 
 - **Agents** — planning, tool use, retrieval, memory, permissions, and real-time voice.
 - **ML pipelines** — data preparation, training, evaluation, artifact serialization, and inference.
@@ -24,7 +24,7 @@ A single, runnable AI engineering portfolio. The projects span agentic systems, 
 
 ## Frontend demos
 
-Nine projects ship a browser interface. The table links to each project.
+Ten projects ship a browser interface. The table links to each project.
 
 | # | Demo | Project | What you can do |
 |---|---|---|---|
@@ -37,6 +37,7 @@ Nine projects ship a browser interface. The table links to each project.
 | 07 | Toxicity scoring | [Comment Polarity Analyzer](ml/nlp/comment-polarity-analyzer) | Score two comments side by side; see six label verdicts and a flagged-label count for each |
 | 08 | Recommendations | [Recommendation Studio](ml/recommenders/recommendation-systems) | Search TMDB 5000 movies or Book-Crossing books; pick a title and get ranked recommendations with match scores and reasons |
 | 09 | Site crawler | [Sitewright Crawler](agents/crawler) | Crawl an internal site and read the generated navigation-structured Markdown knowledgebase |
+| 10 | Retrieval lab | [RAG Retrieval Lab](agents/rag/rag-retrieval-lab) | Load a starter paper or upload a PDF; watch indexing, run suggested queries, and compare dense, dense+rerank, BM25, hybrid RRF, and hybrid+rerank chunks |
 
 The rebuilt interfaces are responsive. On phones, the dashboards switch between compact panels (for example Ask/Inspect, Pick/Selected/Picks, or Brief/Artboard) instead of stacking long pages.
 
@@ -77,7 +78,7 @@ uv run python app.py
 | [On-Device Memory Assistant](agents/on-device-memory/ai-assistant) | Learns objects from the camera and recalls where they were seen — CLIP + Nomic + Whisper, fully offline. | CLIP · Nomic · Whisper · Qdrant Edge · OpenCV | Implemented |
 | [Telephony Voice Agent](agents/voice-agent/telephony-agent) | Real-time phone agent: streaming STT → LLM → switchable TTS, with barge-in, playout tracking, and per-call cost accounting. | FastAPI · Plivo · AssemblyAI · Sarvam · SQLite | Implemented |
 | [Transaction Categorizer](agents/rag/transaction-categorization-agent) | Django REST service that labels transactions from similarity-retrieved few-shot examples and calibrates its own confidence. | Django REST · scikit-learn · LLM clients | Implemented |
-| [RAG Hybrid Search](agents/rag/rag-hybrid-search) | Reserved for dense + sparse retrieval fusion. | — | Scaffold |
+| [RAG Retrieval Lab](agents/rag/rag-retrieval-lab) | Local PDF ingestion with recursive sentence-aware chunking, a visible chunk/embed/store pipeline and chunk inspector, three auto-downloaded starter papers, ten suggested queries, and five-way chunk retrieval over Qdrant + BM25: dense, dense+rerank, BM25, hybrid RRF, and hybrid+rerank. | Qdrant · BGE-small · BM25 · FastAPI · JS | Implemented |
 
 ### ML Pipelines
 
@@ -117,7 +118,7 @@ ai-engineering-workbench/
 │   ├── voice-agent/telephony-agent/
 │   └── rag/
 │       ├── transaction-categorization-agent/
-│       └── rag-hybrid-search/
+│       └── rag-retrieval-lab/
 │
 ├── ml/
 │   ├── supervised/

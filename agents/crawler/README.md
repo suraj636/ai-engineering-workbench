@@ -7,9 +7,37 @@ for content synthesis — junk blocks, duplicate sentences, and repeated
 boilerplate are removed and headings are normalized. **No LLM, API key, or
 model download is involved anywhere in the pipeline.**
 
+## Interface
+
+The dashboard shows backend readiness, aggregate crawl metrics, and recent jobs. The history view keeps every run's status, route, page counts, and links to its progress page, knowledgebase, and Markdown download.
+
+![Sitewright dashboard showing readiness and aggregate crawl metrics for the todemy.com run](screenshots/dashboard.png)
+
+![Sitewright crawl history with the completed todemy.com crawl](screenshots/history.png)
+
+### Real crawl: todemy.com
+
+The screenshots below were captured from the real Crawl4AI + Playwright + LangGraph stack, not mocked API responses. The run crawled **https://todemy.com/** to depth 2 with a 30-page cap:
+
+- **24 pages** crawled, 0 failed
+- **24-node site graph** with parent/child edges
+- **322,113 characters** extracted from 24 pages
+- **159,214-character / 25,107-word Markdown** synthesized and saved as `todemy-com_3acd8969_knowledgebase.md`
+- deterministic NLP route (`nlp`), no model calls
+
+The progress page keeps the live site map, stage timeline, counters, and the rendered final Markdown on the same screen:
+
+![Sitewright progress page with the todemy.com site graph, crawl timeline, and final Markdown](screenshots/progress.png)
+
+The same artifact is available in the standalone knowledgebase reader, with the table of contents, source-page list, and Markdown download:
+
+![Sitewright knowledgebase reader showing the generated todemy.com Markdown](screenshots/knowledgebase.png)
+
+*Crawl artifacts are git-ignored runtime data under `data/`; the screenshots are the checked-in evidence. A live crawl requires the Playwright/Crawl4AI stack installed by `setup-local.sh`.*
+
 ## Run locally
 
-Requirements: Python 3.11+ and Chromium for Playwright. The frontend is static
+Requirements: Python 3.10+ and Chromium for Playwright. The frontend is static
 HTML, JavaScript, and checked-in Tailwind CSS; Node.js/npm is not needed.
 The default Complete navigation level crawls every internal link on the
 homepage — which includes every item in the site menu — and caps a run at 400
