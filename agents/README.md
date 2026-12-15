@@ -1,8 +1,8 @@
 # 🤖 Agents
 
-Agentic systems and applied LLM applications: planning loops, tool use, retrieval, memory, permissions, and orchestration.
+Agentic systems and applied LLM applications: planning loops, tool use, retrieval, memory, permissions, persistent monitoring, and orchestration.
 
-Eight projects are implemented and runnable. Each project is a complete application with its own entry point, dependencies, and configuration — nothing here depends on anything else in the workbench.
+Nine projects are implemented and runnable. Each project is a complete application with its own entry point, dependencies, and configuration — nothing here depends on anything else in the workbench.
 
 ---
 
@@ -19,6 +19,8 @@ agents/
 │   └── infographic-media-generator/    # ADK agent + self-critique loop
 ├── on-device-memory/
 │   └── ai-assistant/                  # local vision, local memory, no LLM
+├── persistent-agents/
+│   └── neuralnotes/                   # always-on blog alerts + daily briefing + feedback memory
 ├── voice-agent/
 │   └── telephony-agent/               # real-time speech over PSTN
 └── rag/
@@ -60,6 +62,12 @@ agents/
 
 **Result** — A camera app that learns objects by name, recognises them later, and answers *where you saw it* from stored payload fields. Two vector spaces in one Qdrant Edge shard — CLIP (image) and Nomic (text) — with Whisper for speech. Answers are templated, not generated. Ships a headless replay mode and a self-signed TLS path for phone use.
 
+### 📬 [neuralnotes](persistent-agents/neuralnotes/)
+
+**Motive** — Staying informed should be a quiet background service, not a feed-checking habit. A persistent agent should keep a durable goal, survive restarts, show restraint on first run, and adapt its presentation from reader feedback instead of repeated prompting.
+
+**Result** — A FastAPI + asyncio always-on desk backed by SQLite and organized as a persistent agent (goal-oriented, always-on, learning over time, observed, governed, multi-surface). Group A polls eight company blog and research surfaces every 15 minutes, baselines existing posts silently on first start, and emails a short alert whenever a new item appears. Group B analyses every unseen AlphaSignal and Daily Dose of Data Science article at 23:00, writes a detailed Markdown analysis file, and emails one compact 6–10 article briefing balanced across sources. A heartbeat checks for failures, nightly dreaming compacts feedback, outcomes, and discoveries into auditable memory files, and each email's unique feedback link updates prompt memory. Every tool/model/email call emits traces, deterministic online evals run after jobs, and a policy layer enforces URL safety, hourly budgets, retry caps, a kill switch, and an audit trail. Supports multiple model providers (OpenCode Go or local OpenCode CLI, OpenAI, Claude/Anthropic, plus an offline mock), dry-runs SMTP to `.eml` files, and requires no training.
+
 ### 💳 [transaction-categorization-agent](rag/transaction-categorization-agent/)
 
 **Motive** — Classification APIs return a label and leave you to guess how much to trust it. This one treats confidence as a first-class output.
@@ -90,4 +98,6 @@ agents/
 | Visible multi-stage pipelines | RAG ingest trace, crawler progress, inference telemetry |
 | Evaluation as a first-class citizen | `dbpilot-platform/eval/`, `categorizer/tests/` |
 | Deterministic decisions around model calls | crawler URL registry, page limits, and token routing |
+| Always-on scheduling with persisted catch-up | `neuralnotes/app/scheduler.py`, `runs` / `state` tables |
+| Feedback-driven memory without fine-tuning | `neuralnotes/app/memory.py` → prompt context |
 | Progressive capability build-up | the coding agent's 23 layers |

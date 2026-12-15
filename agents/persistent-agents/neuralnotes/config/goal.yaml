@@ -1,0 +1,17 @@
+statement: "Keep the reader precisely informed about meaningful AI events with the fewest possible interruptions."
+metrics:
+  - id: digest_completion
+    label: "Selected articles analysed"
+    target: "0 failed"
+  - id: feedback_capture
+    label: "Dispatches reviewed"
+    target: "at least 1 feedback slip"
+  - id: useful_ratio
+    label: "Useful signal share"
+    target: ">= 50% useful"
+  - id: eval_health
+    label: "Production evals"
+    target: "all checks pass"
+  - id: run_reliability
+    label: "Recent job reliability"
+    target: ">= 90% non-error"

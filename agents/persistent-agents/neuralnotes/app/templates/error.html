@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · NeuralNotes{% endblock %}
+{% block body_class %}feedback-page{% endblock %}
+{% block content %}
+<div class="feedback-shell">
+  <main class="feedback-sheet error-sheet" id="main">
+    <header class="feedback-head">
+      <div class="brand-block compact">
+        <div class="brand-mark" aria-hidden="true">N</div>
+        <div>
+          <p class="brand-name">Neural<em>Notes</em></p>
+          <p class="brand-sub">Always-on research desk</p>
+        </div>
+      </div>
+      <a class="text-link" href="/">Back to desk</a>
+    </header>
+    <p class="kicker">Notice</p>
+    <h1>{{ title }}</h1>
+    <p class="lede">{{ message }}</p>
+  </main>
+</div>
+{% endblock %}

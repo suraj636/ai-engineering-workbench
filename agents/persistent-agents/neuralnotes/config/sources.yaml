@@ -1,0 +1,77 @@
+# Group A: alert sources. New items are detected on every poll and mailed
+# immediately as a short note.
+alerts:
+  - id: anthropic
+    name: Anthropic News & Research
+    url: https://www.anthropic.com/news
+    pages:
+      - https://www.anthropic.com/research
+    include_regex: "^/(news|research)/[^/?#]+/?$"
+    exclude_regex: "^/news/(announcements|features|risk-report-updates|security|partnerships|product|policy|safeguards|2026-us-midterms)/?$"
+    max_items: 25
+
+  - id: openai
+    name: OpenAI News & Research
+    url: https://openai.com/news/
+    feed_url: https://openai.com/news/rss.xml
+    pages:
+      - https://openai.com/research/index/
+    title_selector: "div > div"
+    include_regex: "^/index/[^/?#]+/?$"
+    max_items: 25
+
+  - id: livekit
+    name: LiveKit Blog
+    url: https://livekit.com/blog
+    include_regex: "^/blog/[^/?#]+$"
+    max_items: 20
+
+  - id: pipecat
+    name: Pipecat Labs
+    url: https://www.pipecat.ai/labs
+    feed_url: https://www.pipecat.ai/labs/feed.xml
+    max_items: 20
+
+  - id: gemini
+    name: Google Gemini Blog
+    url: https://blog.google/products-and-platforms/products/gemini/
+    feed_url: https://blog.google/products-and-platforms/products/gemini/rss/
+    max_items: 20
+
+  - id: deepmind
+    name: Google DeepMind Blog & Research
+    url: https://deepmind.google/blog/
+    feed_url: https://deepmind.google/blog/rss.xml
+    pages:
+      - https://deepmind.google/research/
+    include_regex: "^/(blog|research)/[^/?#]+/?$"
+    exclude_regex: "^/research/(projects|publications|evals|team)/"
+    max_items: 25
+
+  - id: meta
+    name: Meta AI Blog
+    url: https://ai.meta.com/blog/
+    include_regex: "^https://ai\\.meta\\.com/blog/[^/?#]+/?$"
+    exclude_regex: "/blog/(\\?|$)"
+    max_items: 20
+
+  - id: muse
+    name: Muse Blog
+    url: https://muse.ai/blog
+    include_regex: "^/blog/[^/?#]+$"
+    max_items: 20
+
+# Group B: deep-analysis sources. Every day at DIGEST_TIME the agent analyses
+# unseen articles from these feeds and sends one study-note style briefing.
+digests:
+  - id: alphasignal
+    name: AlphaSignal
+    url: https://alphasignal.ai/
+    feed_url: https://alphasignal.ai/feed.xml
+    max_items: 50
+
+  - id: dailydoseofds
+    name: Daily Dose of Data Science
+    url: https://www.dailydoseofds.com/
+    feed_url: https://www.dailydoseofds.com/newsletter/rss/
+    max_items: 20

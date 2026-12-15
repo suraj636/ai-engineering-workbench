@@ -1,0 +1,26 @@
+# Deterministic guardrails enforced by the runtime, not the prompt.
+allowed_schemes:
+  - https
+  - http
+
+blocked_hosts:
+  - localhost
+  - metadata
+  - metadata.google.internal
+
+blocked_networks:
+  - 0.0.0.0/8
+  - 10.0.0.0/8
+  - 100.64.0.0/10
+  - 127.0.0.0/8
+  - 169.254.0.0/16
+  - 172.16.0.0/12
+  - 192.168.0.0/16
+  - "::1/128"
+  - fc00::/7
+  - fe80::/10
+
+# Budget caps are checked before every model or email side effect.
+max_llm_calls_per_hour: 120
+max_emails_per_hour: 30
+max_retries_per_article: 3

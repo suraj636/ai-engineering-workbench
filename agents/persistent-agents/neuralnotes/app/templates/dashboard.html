@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+{% block title %}NeuralNotes · always-on briefing room{% endblock %}
+{% block body_class %}desk-page{% endblock %}
+{% block content %}
+<div class="desk-shell">
+  <header class="masthead">
+    <div class="brand-block">
+      <div class="brand-mark" aria-hidden="true">N</div>
+      <div>
+        <h1 class="brand-name">Neural<em>Notes</em></h1>
+        <p class="brand-goal"><mark>Always on, precise by default, sharper after every margin note.</mark></p>
+      </div>
+    </div>
+    <div class="masthead-side">
+      <span class="status-stamp {% if paused %}is-paused{% elif scheduler.running %}is-live{% endif %}">
+        <span class="stamp-dot" aria-hidden="true"></span>
+        {% if paused %}Kill switch on{% elif scheduler.running %}Desk live{% else %}Desk paused{% endif %}
+      </span>
+      <span class="page-mark">edition / {{ counts.emails }} dispatches</span>
+    </div>
+  </header>
+
+  <nav class="mobile-tabs" aria-label="Desk sections">
+    <button type="button" class="tab-button is-active" data-tab="desk" aria-pressed="true">Desk</button>
+    <button type="button" class="tab-button" data-tab="dispatches" aria-pressed="false">Dispatches</button>
+    <button type="button" class="tab-button" data-tab="memory" aria-pressed="false">Margin Notes</button>
+  </nav>
+
+  <main class="desk-grid" id="main">
+    <section class="panel panel-rail is-active" data-panel="desk" aria-label="Desk state">
+      <div class="panel-scroll">
+        <div class="sheet-block">
+          <p class="kicker">Desk Status</p>
+          <div class="status-line">
+            <span class="big-status">{% if paused %}Paused{% elif scheduler.running %}On watch{% else %}Standby{% endif %}</span>
+            <span class="status-note">{% if scheduler.last_tick_at %}checked {{ scheduler.last_tick_at|format_dt }}{% else %}first check pending{% endif %}</span>
+          </div>
+          {% if paused %}
+          <p class="inline-warning">Kill switch engaged — scheduled jobs are skipped. Run <code>python main.py resume</code> to release it.</p>
+          {% endif %}
+          {% if scheduler.last_error %}
+          <p class="inline-error">Last check failed: {{ scheduler.last_error }}</p>
+          {% endif %}
+          <dl class="ledger">
+            <div><dt>Next briefing</dt><dd>{{ scheduler.next_digest_at|format_dt }}</dd></div>
+            <div><dt>Alert poll</dt><dd>every {{ schedule.alerts_poll_minutes }} min{% if scheduler.next_alert_poll_at %} · next {{ scheduler.next_alert_poll_at|format_dt }}{% endif %}</dd></div>
+            <div><dt>Heartbeat</dt><dd>every {{ schedule.heartbeat_minutes }} min{% if scheduler.next_heartbeat_at %} · next {{ scheduler.next_heartbeat_at|format_dt }}{% endif %}</dd></div>
+            <div><dt>Dreaming</dt><dd>daily at {{ schedule.dream_time }}{% if scheduler.next_dream_at %} · next {{ scheduler.next_dream_at|format_dt }}{% endif %}</dd></div>
+            <div><dt>Model</dt><dd>{{ snapshot.llm_provider }} / {{ snapshot.model }}</dd></div>
+            <div><dt>Delivery</dt><dd>{{ snapshot.email_mode }}{% if snapshot.email_mode == "dry_run" %} · saved to data/outbox{% endif %}</dd></div>
+          </dl>
+        </div>
+
+        <div class="sheet-block">
+          <p class="kicker">Goal &amp; targets</p>
+          <h2 class="section-title">Standing Goal</h2>
+          <p class="goal-statement">{{ goal.statement }}</p>
+          <ul class="goal-list">
+            {% for metric in goal.metrics %}
+            <li class="goal-metric state-{{ metric.state }}">
+              <span class="metric-mark" aria-hidden="true"></span>
+              <div>
+                <strong>{{ metric.label }}</strong>
+                <span>{{ metric.value }}</span>
+                <em>target: {{ metric.target }}</em>
+              </div>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div class="sheet-block">
+          <p class="kicker">Incoming / group A</p>
+          <h2 class="section-title">Alert Sources</h2>
+          <ul class="source-list">
+            {% for source in alerts_sources %}
+            {% set row = source_rows.get(("alerts", source.id)) %}
+            <li>
+              <span class="source-name">{{ source.name }}</span>
+              <span class="source-meta">{% if row and row.baseline_done %}watching{% else %}pending baseline{% endif %}</span>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div class="sheet-block">
+          <p class="kicker">Deep reading / group B</p>
+          <h2 class="section-title">Briefing Sources</h2>
+          <ul class="source-list">
+            {% for source in digest_sources %}
+            <li>
+              <span class="source-name">{{ source.name }}</span>
+              <span class="source-meta">core feed</span>
+            </li>
+            {% endfor %}
+            {% if snapshot.digest_include_alerts %}
+            <li>
+              <span class="source-name">Balanced with group A</span>
+              <span class="source-meta">{{ snapshot.digest_min_articles }}–{{ snapshot.digest_max_articles }} items · {{ schedule.digest_time }} {{ snapshot.timezone }}</span>
+            </li>
+            {% endif %}
+          </ul>
+        </div>
+
+        <div class="sheet-block">
+          <p class="kicker">Run ledger</p>
+          <h2 class="section-title">Recent Checks</h2>
+          {% if runs %}
+          <ul class="run-list">
+            {% for run in runs[:8] %}
+            <li>
+              <span class="run-kind">{{ run.kind }}</span>
+              <span class="run-status status-{{ run.status }}">{{ run.status }}</span>
+              <time>{{ run.started_at|short_time }}</time>
+            </li>
+            {% endfor %}
+          </ul>
+          {% else %}
+          <p class="empty-note">No runs yet. The desk starts its first baseline check when the server comes up.</p>
+          {% endif %}
+        </div>
+
+        <div class="sheet-block">
+          <p class="kicker">Observed behavior</p>
+          <h2 class="section-title">Evals &amp; Traces</h2>
+          {% if evals %}
+          <ul class="eval-list">
+            {% for item in evals %}
+            <li class="eval-row {% if item.passed %}is-pass{% else %}is-fail{% endif %}">
+              <span class="eval-mark" aria-hidden="true">{{ "✓" if item.passed else "!" }}</span>
+              <div>
+                <strong>{{ item.name }}</strong>
+                <span>{{ item.actual }}</span>
+              </div>
+            </li>
+            {% endfor %}
+          </ul>
+          {% else %}
+          <p class="empty-note">Online evals run after each job; the first pass appears here.</p>
+          {% endif %}
+          <p class="trace-note">{{ counts.traces }} traces recorded{% if snapshot.last_eval_at %} · evals {{ snapshot.last_eval_at|short_time }}{% endif %}</p>
+          {% if audit %}
+          <ul class="audit-list">
+            {% for event in audit[:4] %}
+            <li><span>{{ event.action }}</span> {{ event.outcome }} <time>{{ event.created_at|short_time }}</time></li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <section class="panel panel-main" data-panel="dispatches" aria-label="Dispatches">
+      <div class="panel-scroll">
+        <div class="sheet-block">
+          <div class="block-heading">
+            <div>
+              <p class="kicker">Outbox</p>
+              <h2 class="section-title big">Latest Dispatches</h2>
+            </div>
+            <span class="count-chip">{{ counts.emails }} sent</span>
+          </div>
+          {% if emails %}
+          <ol class="dispatch-list">
+            {% for email in emails %}
+            <li class="dispatch-card">
+              <div class="dispatch-top">
+                <span class="kind-tag kind-{{ email.kind }}">{{ "Briefing" if email.kind == "digest" else "Alert" }}</span>
+                <time>{{ email.created_at|format_dt }}</time>
+              </div>
+              <h2><a href="/emails/{{ email.token }}" target="_blank" rel="noopener">{{ email.subject }}</a></h2>
+              <p class="dispatch-meta">{{ email.status }} · {{ email.recipient or "inbox" }}</p>
+              <div class="dispatch-actions">
+                <a class="text-link" href="/emails/{{ email.token }}" target="_blank" rel="noopener">Open email preview</a>
+                <a class="text-link" href="/feedback/{{ email.token }}">Leave feedback</a>
+              </div>
+            </li>
+            {% endfor %}
+          </ol>
+          {% else %}
+          <div class="empty-state">
+            <p class="empty-title">The outbox is clear.</p>
+            <p>On first start the desk baselines existing group A posts without mailing them. New posts, and the 11 pm group B briefing, will show up here.</p>
+          </div>
+          {% endif %}
+        </div>
+
+        <div class="sheet-block">
+          <p class="kicker">Saved research</p>
+          <h2 class="section-title">Detailed Analyses</h2>
+          {% if snapshot.last_detailed_analysis %}
+          <p class="artifact-line">
+            Latest detailed briefing notes:
+            <a class="text-link" href="/artifacts/{{ snapshot.last_detailed_analysis.split('/')[-1].split('\\')[-1] }}">{{ snapshot.last_detailed_analysis.split('/')[-1].split('\\')[-1] }}</a>
+          </p>
+          {% if snapshot.last_preview_path %}
+          <p class="artifact-line">
+            Latest briefing HTML:
+            <a class="text-link" href="/artifacts/{{ snapshot.last_preview_path.split('/')[-1].split('\\')[-1] }}" target="_blank" rel="noopener">{{ snapshot.last_preview_path.split('/')[-1].split('\\')[-1] }}</a>
+          </p>
+          {% endif %}
+          {% else %}
+          <p class="empty-note">The first 11 pm briefing will write a detailed markdown analysis for every article it reads.</p>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <section class="panel panel-side" data-panel="memory" aria-label="Learned preferences">
+      <div class="panel-scroll">
+        <div class="sheet-block">
+          <p class="kicker">Learning loop</p>
+          <h2 class="section-title big">Margin Notes</h2>
+          <p class="lede">Every feedback slip updates the brief for the next dispatch. No retraining, just accumulated reader memory.</p>
+          {% if memory_directives %}
+          <ul class="directive-list">
+            {% for item in memory_directives %}<li>{{ item }}</li>{% endfor %}
+          </ul>
+          {% else %}
+          <div class="empty-state compact">
+            <p class="empty-title">No margin notes yet.</p>
+            <p>Open any email's feedback link. Tell the desk what was useful or too much; those notes become rules for the next briefing.</p>
+          </div>
+          {% endif %}
+          {% if memory_notes %}
+          <div class="memory-subblock">
+            <h3>Recent reader notes</h3>
+            <ul class="quote-list">
+              {% for item in memory_notes[:5] %}
+              <li>“{{ item.note }}” <time>{{ item.created_at|short_time }}</time></li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+          {% if liked or disliked %}
+          <div class="memory-subblock">
+            <h3>Article signals</h3>
+            {% if liked %}
+            <p class="signal-label">More like this</p>
+            <ul class="tag-list">{% for title in liked %}<li>{{ title }}</li>{% endfor %}</ul>
+            {% endif %}
+            {% if disliked %}
+            <p class="signal-label">Less like this</p>
+            <ul class="tag-list muted">{% for title in disliked %}<li>{{ title }}</li>{% endfor %}</ul>
+            {% endif %}
+          </div>
+          {% endif %}
+          {% if discoveries %}
+          <div class="memory-subblock">
+            <h3>Dreaming notes</h3>
+            <ul class="quote-list">
+              {% for note in discoveries[:3] %}
+              <li>{{ note }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+          {% if feedback %}
+          <div class="memory-subblock">
+            <h3>Recent feedback slips</h3>
+            <ul class="feedback-list">
+              {% for item in feedback[:5] %}
+              <li>
+                <span class="feedback-tags">{% for tag in item.tags %}<span>{{ tag_labels.get(tag, tag) }}</span>{% endfor %}{% if not item.tags %}note{% endif %}</span>
+                <time>{{ item.created_at|short_time }}</time>
+                {% if item.note %}<p>{{ item.note }}</p>{% endif %}
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/desk.js" defer></script>{% endblock %}

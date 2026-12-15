@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Feedback slip · NeuralNotes{% endblock %}
+{% block body_class %}feedback-page{% endblock %}
+{% block content %}
+<div class="feedback-shell">
+  <main class="feedback-sheet" id="main">
+    <header class="feedback-head">
+      <div class="brand-block compact">
+        <div class="brand-mark" aria-hidden="true">N</div>
+        <div>
+          <p class="brand-name">Neural<em>Notes</em></p>
+          <p class="brand-sub">Margin notes for future briefings</p>
+        </div>
+      </div>
+      <a class="text-link" href="/">Back to desk</a>
+    </header>
+
+    {% if saved %}
+    <div class="saved-banner" role="status" aria-live="polite">
+      <strong>Feedback saved.</strong> The next dispatch will use these notes.
+    </div>
+    {% endif %}
+
+    <div class="review-block">
+      <p class="kicker">{{ email.kind }} dispatch · {{ email.created_at|format_dt }}</p>
+      <h1>{{ email.subject }}</h1>
+      <p class="review-meta">{{ email.status }} · <a class="text-link" href="/emails/{{ email.token }}" target="_blank" rel="noopener">Open the email preview</a></p>
+    </div>
+
+    <form method="post" action="/feedback/{{ email.token }}" class="feedback-form">
+      <fieldset class="form-section">
+        <legend><span class="number">1.</span> What should the editor know?</legend>
+        <p class="field-hint">Pick any that apply. These become style rules in the desk's memory.</p>
+        <div class="pill-grid">
+          {% for value, label in tag_labels.items() %}
+          <label class="pill-choice">
+            <input type="checkbox" name="tags" value="{{ value }}">
+            <span>{{ label }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+
+      {% if article_meta %}
+      <fieldset class="form-section">
+        <legend><span class="number">2.</span> Which notes should stay?</legend>
+        <p class="field-hint">Optional signal per article. The desk remembers subjects you want more or less of.</p>
+        <ul class="article-feedback-list">
+          {% for meta in article_meta %}
+          <li>
+            <div>
+              <span class="article-source">{{ meta.source }}</span>
+              <strong>{{ meta.title }}</strong>
+            </div>
+            <div class="item-choice">
+              <label>
+                <input type="radio" name="item_{{ loop.index0 }}" value="more">
+                <span>More like this</span>
+              </label>
+              <label>
+                <input type="radio" name="item_{{ loop.index0 }}" value="less">
+                <span>Less like this</span>
+              </label>
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+      </fieldset>
+      {% endif %}
+
+      <fieldset class="form-section">
+        <legend><span class="number">{% if article_meta %}3.{% else %}2.{% endif %}</span> A Note in Your Own Words</legend>
+        <label class="sr-only" for="note">Feedback note</label>
+        <textarea id="note" name="note" rows="3" maxlength="4000" autocomplete="off" placeholder="For example: lead with benchmark numbers, skip funding news, keep technical details short…"></textarea>
+      </fieldset>
+
+      <div class="form-actions">
+        <button type="submit" class="primary-button">Send Feedback</button>
+        <span class="form-hint">The next briefing reads this before writing.</span>
+      </div>
+    </form>
+
+    <section class="memory-block" id="memory">
+      <p class="kicker">Current memory</p>
+      <h2>What the desk will apply next</h2>
+      {% if memory.directives %}
+      <ul class="directive-list">
+        {% for item in memory.directives %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+      {% else %}
+      <p class="empty-note">No explicit style rules yet. The next dispatch will use the default study-note style.</p>
+      {% endif %}
+      {% if memory.recent_notes %}
+      <h3>Recent notes</h3>
+      <ul class="quote-list">
+        {% for item in memory.recent_notes[:5] %}<li>“{{ item.note }}”</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </section>
+  </main>
+</div>
+{% endblock %}

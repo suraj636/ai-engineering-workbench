@@ -4,15 +4,15 @@
 
 **A hands-on portfolio of AI systems — agents, machine learning, and deep learning.**
 
-**17 projects** · **3 tracks** · **10 browser demos** · **local-first**
+**18 projects** · **3 tracks** · **11 browser demos** · **local-first**
 
 </div>
 
 ## What this is
 
-A single, runnable AI engineering portfolio. The projects span agentic systems, classical ML pipelines, and deep-learning workflows, and each one keeps its own README, setup, and run commands. Most run entirely on a laptop; the cloud-backed projects read their keys from environment variables. Ten projects ship custom browser interfaces, each designed around its own workflow.
+A single, runnable AI engineering portfolio. The projects span agentic systems, classical ML pipelines, and deep-learning workflows, and each one keeps its own README, setup, and run commands. Most run entirely on a laptop; the cloud-backed projects read their keys from environment variables. Eleven projects ship custom browser interfaces, each designed around its own workflow.
 
-- **Agents** — planning, tool use, retrieval, memory, permissions, and real-time voice.
+- **Agents** — planning, tool use, retrieval, memory, permissions, real-time voice, and always-on monitoring.
 - **ML pipelines** — data preparation, training, evaluation, artifact serialization, and inference.
 - **DL workflows** — pretraining, fine-tuning, and CPU inference optimization.
 
@@ -24,7 +24,7 @@ A single, runnable AI engineering portfolio. The projects span agentic systems, 
 
 ## Frontend demos
 
-Ten projects ship a browser interface. The table links to each project.
+Eleven projects ship a browser interface. The table links to each project.
 
 | # | Demo | Project | What you can do |
 |---|---|---|---|
@@ -38,8 +38,9 @@ Ten projects ship a browser interface. The table links to each project.
 | 08 | Recommendations | [Recommendation Studio](ml/recommenders/recommendation-systems) | Search TMDB 5000 movies or Book-Crossing books; pick a title and get ranked recommendations with match scores and reasons |
 | 09 | Site crawler | [Sitewright Crawler](agents/crawler) | Crawl an internal site and read the generated navigation-structured Markdown knowledgebase |
 | 10 | Retrieval lab | [RAG Retrieval Lab](agents/rag/rag-retrieval-lab) | Load a starter paper or upload a PDF; watch indexing, run suggested queries, and compare dense, dense+rerank, BM25, hybrid RRF, and hybrid+rerank chunks |
+| 11 | Neural notes desk | [NeuralNotes](agents/persistent-agents/neuralnotes) | Review alert and daily briefing dispatches, see what the desk remembers from feedback, and leave margin notes from email previews |
 
-The rebuilt interfaces are responsive. On phones, the dashboards switch between compact panels (for example Ask/Inspect, Pick/Selected/Picks, or Brief/Artboard) instead of stacking long pages.
+The rebuilt interfaces are responsive. On phones, the dashboards switch between compact panels (for example Ask/Inspect, Pick/Selected/Picks, Brief/Artboard, or Desk/Dispatches/Margin Notes) instead of stacking long pages.
 
 ## Run one now
 
@@ -79,6 +80,7 @@ uv run python app.py
 | [Telephony Voice Agent](agents/voice-agent/telephony-agent) | Real-time phone agent: streaming STT → LLM → switchable TTS, with barge-in, playout tracking, and per-call cost accounting. | FastAPI · Plivo · AssemblyAI · Sarvam · SQLite | Implemented |
 | [Transaction Categorizer](agents/rag/transaction-categorization-agent) | Django REST service that labels transactions from similarity-retrieved few-shot examples and calibrates its own confidence. | Django REST · scikit-learn · LLM clients | Implemented |
 | [RAG Retrieval Lab](agents/rag/rag-retrieval-lab) | Local PDF ingestion with recursive sentence-aware chunking, a visible chunk/embed/store pipeline and chunk inspector, three auto-downloaded starter papers, ten suggested queries, and five-way chunk retrieval over Qdrant + BM25: dense, dense+rerank, BM25, hybrid RRF, and hybrid+rerank. | Qdrant · BGE-small · BM25 · FastAPI · JS | Implemented |
+| [NeuralNotes](agents/persistent-agents/neuralnotes) | Always-on, goal-oriented research desk: watches blog and research pages, emails short alerts for new group A posts, analyses group B articles and sends a daily 11 pm briefing, learns from email feedback through nightly dreaming, and records traces, evals, budget guardrails, kill switch, and audit trails. | FastAPI · SQLite · RSS/HTML · OpenCode Go · OpenAI · Claude · SMTP | Implemented |
 
 ### ML Pipelines
 
@@ -115,6 +117,7 @@ ai-engineering-workbench/
 │   ├── data/dbpilot-platform/
 │   ├── media/infographic-media-generator/
 │   ├── on-device-memory/ai-assistant/
+│   ├── persistent-agents/neuralnotes/
 │   ├── voice-agent/telephony-agent/
 │   └── rag/
 │       ├── transaction-categorization-agent/
@@ -143,4 +146,4 @@ ai-engineering-workbench/
 - Python 3.10 is the baseline. The on-device assistant and telephony agent require Python 3.12+.
 - Some projects need a GPU, provider credentials, or generated data; their READMEs state the prerequisites.
 
-<sub>Last updated: 2026-12-14</sub>
+<sub>Last updated: 2026-12-15</sub>
