@@ -2,7 +2,7 @@
 
 Agentic systems and applied LLM applications: planning loops, tool use, retrieval, memory, permissions, persistent monitoring, and orchestration.
 
-Nine projects are implemented and runnable. Each project is a complete application with its own entry point, dependencies, and configuration — nothing here depends on anything else in the workbench.
+Ten projects are implemented and runnable. Each project is a complete application with its own entry point, dependencies, and configuration — nothing here depends on anything else in the workbench.
 
 ---
 
@@ -10,6 +10,7 @@ Nine projects are implemented and runnable. Each project is a complete applicati
 
 ```text
 agents/
+├── chat-bot/                          # multi-user threads + streaming + A2UI cards
 ├── coding/
 │   └── code-assistant-agent/          # 23-layer agent engine + 5 skills
 ├── crawler/                           # recursive crawl → synthesized Markdown
@@ -31,6 +32,12 @@ agents/
 ---
 
 ## 📦 Projects
+
+### 💬 [chat-bot](chat-bot/)
+
+**Motive** — A familiar chat surface loses its usefulness when history is unbounded, context disappears between threads, and model output can only be text. The assistant should keep durable compact memory, stream replies, and render interactive choices without ever treating model output as executable code.
+
+**Result** — A FastAPI + MongoDB + React/Vite multi-user assistant with Argon2id accounts, HTTP-only session cookies, CSRF checks, rate limits, cursor-paginated threads/messages, and Groq `openai/gpt-oss-120b` SSE streaming through an OpenAI-compatible adapter (with an offline deterministic mock). Each thread keeps a versioned asynchronous summary, while a user-level summary is rebuilt from the latest 10 eligible thread summaries and records its source thread IDs. An agentic tool loop adds web search, weather, stocks, currency, time, URL fetch, calculator, job search, and validated document generation (downloadable XLSX/DOCX/PDF/CSV/MD/TXT/JSON) with a designed artifact preview window for spreadsheets, Word/PDF pages, Markdown, text, and JSON; replies support copy/listen/regenerate/edit, 👍/👎 feedback, attachments with chunk retrieval, voice dictation, Markdown export, and persisted Teal & Cream Material 3 Expressive motion. Answers can include A2UI v1.0 surfaces; the server validates the envelope, allowlisted catalog, tree, bindings, actions and size before forwarding events, and a trusted React renderer maps the allowlisted components to the Indigo Orb design system. Action submissions continue the conversation through a validated endpoint. Memory/Alerts/Usage sidebar panels expose the summaries, on-demand alerts, and usage stats. Runs offline with an in-memory store and mock model, or against MongoDB and Groq by changing `.env`.
 
 ### 🛠️ [code-assistant-agent](coding/code-assistant-agent/)
 
@@ -100,4 +107,6 @@ agents/
 | Deterministic decisions around model calls | crawler URL registry, page limits, and token routing |
 | Always-on scheduling with persisted catch-up | `neuralnotes/app/scheduler.py`, `runs` / `state` tables |
 | Feedback-driven memory without fine-tuning | `neuralnotes/app/memory.py` → prompt context |
+| Versioned summaries + bounded context | `chat-bot/app/memory.py` → thread and latest-10 user summaries |
+| Server-validated generative UI | `chat-bot/app/a2ui.py` + `chat-bot/frontend/src/components/A2UIRenderer.tsx` |
 | Progressive capability build-up | the coding agent's 23 layers |

@@ -4,13 +4,13 @@
 
 **A hands-on portfolio of AI systems — agents, machine learning, and deep learning.**
 
-**18 projects** · **3 tracks** · **11 browser demos** · **local-first**
+**19 projects** · **3 tracks** · **12 browser demos** · **local-first**
 
 </div>
 
 ## What this is
 
-A single, runnable AI engineering portfolio. The projects span agentic systems, classical ML pipelines, and deep-learning workflows, and each one keeps its own README, setup, and run commands. Most run entirely on a laptop; the cloud-backed projects read their keys from environment variables. Eleven projects ship custom browser interfaces, each designed around its own workflow.
+A single, runnable AI engineering portfolio. The projects span agentic systems, classical ML pipelines, and deep-learning workflows, and each one keeps its own README, setup, and run commands. Most run entirely on a laptop; the cloud-backed projects read their keys from environment variables. Twelve projects ship custom browser interfaces, each designed around its own workflow.
 
 - **Agents** — planning, tool use, retrieval, memory, permissions, real-time voice, and always-on monitoring.
 - **ML pipelines** — data preparation, training, evaluation, artifact serialization, and inference.
@@ -24,7 +24,7 @@ A single, runnable AI engineering portfolio. The projects span agentic systems, 
 
 ## Frontend demos
 
-Eleven projects ship a browser interface. The table links to each project.
+Twelve projects ship a browser interface. The table links to each project.
 
 | # | Demo | Project | What you can do |
 |---|---|---|---|
@@ -39,6 +39,7 @@ Eleven projects ship a browser interface. The table links to each project.
 | 09 | Site crawler | [Sitewright Crawler](agents/crawler) | Crawl an internal site and read the generated navigation-structured Markdown knowledgebase |
 | 10 | Retrieval lab | [RAG Retrieval Lab](agents/rag/rag-retrieval-lab) | Load a starter paper or upload a PDF; watch indexing, run suggested queries, and compare dense, dense+rerank, BM25, hybrid RRF, and hybrid+rerank chunks |
 | 11 | Neural notes desk | [NeuralNotes](agents/persistent-agents/neuralnotes) | Review alert and daily briefing dispatches, see what the desk remembers from feedback, and leave margin notes from email previews |
+| 12 | Multi-thread AI chat | [Chat Bot](agents/chat-bot) | Sign in, keep multiple threads with streamed replies and memory summaries, use web/tool lookups, generate and preview downloadable Excel/PDF/Word files in an artifact window, and pick options in validated A2UI cards |
 
 The rebuilt interfaces are responsive. On phones, the dashboards switch between compact panels (for example Ask/Inspect, Pick/Selected/Picks, Brief/Artboard, or Desk/Dispatches/Margin Notes) instead of stacking long pages.
 
@@ -80,6 +81,7 @@ uv run python app.py
 | [Telephony Voice Agent](agents/voice-agent/telephony-agent) | Real-time phone agent: streaming STT → LLM → switchable TTS, with barge-in, playout tracking, and per-call cost accounting. | FastAPI · Plivo · AssemblyAI · Sarvam · SQLite | Implemented |
 | [Transaction Categorizer](agents/rag/transaction-categorization-agent) | Django REST service that labels transactions from similarity-retrieved few-shot examples and calibrates its own confidence. | Django REST · scikit-learn · LLM clients | Implemented |
 | [RAG Retrieval Lab](agents/rag/rag-retrieval-lab) | Local PDF ingestion with recursive sentence-aware chunking, a visible chunk/embed/store pipeline and chunk inspector, three auto-downloaded starter papers, ten suggested queries, and five-way chunk retrieval over Qdrant + BM25: dense, dense+rerank, BM25, hybrid RRF, and hybrid+rerank. | Qdrant · BGE-small · BM25 · FastAPI · JS | Implemented |
+| [Chat Bot](agents/chat-bot) | Authenticated multi-user, multi-thread AI assistant with streamed Groq `openai/gpt-oss-120b` replies, MongoDB persistence, versioned thread and latest-10 user memory, agentic web/tool lookups, downloadable Excel/Word/PDF/CSV documents with a designed artifact preview window, attachments, and server-validated A2UI v1.0 interactive cards. | FastAPI · MongoDB · Groq · React/Vite · SSE · A2UI | Implemented |
 | [NeuralNotes](agents/persistent-agents/neuralnotes) | Always-on, goal-oriented research desk: watches blog and research pages, emails short alerts for new group A posts, analyses group B articles and sends a daily 11 pm briefing, learns from email feedback through nightly dreaming, and records traces, evals, budget guardrails, kill switch, and audit trails. | FastAPI · SQLite · RSS/HTML · OpenCode Go · OpenAI · Claude · SMTP | Implemented |
 
 ### ML Pipelines
@@ -112,6 +114,7 @@ ai-engineering-workbench/
 ├── assets/                       # tech-stack graphic
 │
 ├── agents/
+│   ├── chat-bot/
 │   ├── coding/code-assistant-agent/
 │   ├── crawler/
 │   ├── data/dbpilot-platform/
@@ -146,4 +149,4 @@ ai-engineering-workbench/
 - Python 3.10 is the baseline. The on-device assistant and telephony agent require Python 3.12+.
 - Some projects need a GPU, provider credentials, or generated data; their READMEs state the prerequisites.
 
-<sub>Last updated: 2026-12-15</sub>
+<sub>Last updated: 2026-12-17</sub>
